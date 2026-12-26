@@ -6,7 +6,7 @@
 <p align="center"><img src="docs/hubs.png" alt="Work, padel and energy drink screens on three phones" width="100%"></p>
 
 ## Why
-A phone full of apps, each with its own account, ads and subscription. atrio replaces a handful of them with four screens you control. Your data stays on your phone and your PC.
+A phone full of apps, each with its own account, ads and subscription. atrio replaces a handful of them with four screens you control. There's no atrio cloud: it runs on your phone and your PC, and connects to outside services for features such as mail, banking or weather.
 
 ## The four hubs
 | Hub | What's in it |

@@ -6,7 +6,7 @@
 <p align="center"><img src="docs/hubs.png" alt="Pantallas de trabajo, pádel y bebidas en tres móviles" width="100%"></p>
 
 ## Para qué
-Un móvil lleno de apps, cada una con su cuenta, sus anuncios y su suscripción. atrio sustituye unas cuantas por cuatro pantallas que controlas tú. Tus datos se quedan en tu móvil y en tu PC.
+Un móvil lleno de apps, cada una con su cuenta, sus anuncios y su suscripción. atrio sustituye unas cuantas por cuatro pantallas que controlas tú. No hay nube de atrio: funciona en tu móvil y tu PC, y se conecta a servicios externos para funciones como el correo, el banco o el tiempo.
 
 ## Los cuatro hubs
 | Hub | Qué tiene |
