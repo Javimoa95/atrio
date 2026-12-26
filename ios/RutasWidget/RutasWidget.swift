@@ -20,7 +20,7 @@ private func delta(_ s: Double) -> String {
 
 @main
 struct RutasWidgetBundle: WidgetBundle {
-    var body: some Widget { DiaWidget(); LatasWidget(); RideLiveActivity(); OrigenLiveActivity() }
+    var body: some Widget { DiaWidget(); LatasWidget(); RideLiveActivity(); AtrioLiveActivity() }
 }
 
 struct RideLiveActivity: Widget {
@@ -112,7 +112,7 @@ struct LockScreenRide: View {
     }
 }
 
-// ── ATRIO hub jobs (clip editing, coach, bank sync…) ─────────────────────────
+// ── Atrio hub jobs (clip editing, coach, bank sync…) ─────────────────────────
 private func hubTint(_ hub: String) -> Color {
     switch hub {
     case "trabajo": return Color(red: 127/255, green: 184/255, blue: 1)
@@ -122,16 +122,16 @@ private func hubTint(_ hub: String) -> Color {
     }
 }
 private let errRed = Color(red: 1, green: 110/255, blue: 100/255)
-private func jobTint(_ a: OrigenActivityAttributes, _ s: OrigenActivityAttributes.ContentState) -> Color {
+private func jobTint(_ a: AtrioActivityAttributes, _ s: AtrioActivityAttributes.ContentState) -> Color {
     s.state == "done" ? okGreen : s.state == "err" ? errRed : hubTint(a.hub)
 }
-private func jobSymbol(_ s: OrigenActivityAttributes.ContentState) -> String {
+private func jobSymbol(_ s: AtrioActivityAttributes.ContentState) -> String {
     s.state == "done" ? "checkmark" : s.state == "err" ? "exclamationmark" : s.symbol
 }
 
 /// A small ring: progress when known, a spinning arc while working without a figure, a full ring when finished.
 struct JobRing: View {
-    let s: OrigenActivityAttributes.ContentState
+    let s: AtrioActivityAttributes.ContentState
     let tint: Color
     var size: CGFloat = 18
     var body: some View {
@@ -151,7 +151,7 @@ struct JobRing: View {
 }
 
 struct JobDetail: View {
-    let s: OrigenActivityAttributes.ContentState
+    let s: AtrioActivityAttributes.ContentState
     var body: some View {
         if s.state == "run", let p = s.progress { Text("\(Int((p * 100).rounded()))%").monospacedDigit() }
         else if s.state == "run", s.timer { Text(timerInterval: s.started...Date.distantFuture, countsDown: false).monospacedDigit() }
@@ -159,10 +159,10 @@ struct JobDetail: View {
     }
 }
 
-struct OrigenLiveActivity: Widget {
+struct AtrioLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: OrigenActivityAttributes.self) { ctx in
-            OrigenLockScreen(a: ctx.attributes, s: ctx.state, stale: ctx.isStale)
+        ActivityConfiguration(for: AtrioActivityAttributes.self) { ctx in
+            AtrioLockScreen(a: ctx.attributes, s: ctx.state, stale: ctx.isStale)
                 .activityBackgroundTint(Color.black.opacity(0.82))
                 .activitySystemActionForegroundColor(hubTint(ctx.attributes.hub))
         } dynamicIsland: { ctx in
@@ -182,7 +182,7 @@ struct OrigenLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.center) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(s.title).font(.headline).lineLimit(1).foregroundStyle(.white)
-                        if let sub = s.sub { Text(ctx.isStale && s.state == "run" ? "Abre ATRIO para ver cómo va" : sub).font(.subheadline).lineLimit(1).foregroundStyle(.white.opacity(0.7)) }
+                        if let sub = s.sub { Text(ctx.isStale && s.state == "run" ? "Abre Atrio para ver cómo va" : sub).font(.subheadline).lineLimit(1).foregroundStyle(.white.opacity(0.7)) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -209,9 +209,9 @@ struct OrigenLiveActivity: Widget {
     }
 }
 
-struct OrigenLockScreen: View {
-    let a: OrigenActivityAttributes
-    let s: OrigenActivityAttributes.ContentState
+struct AtrioLockScreen: View {
+    let a: AtrioActivityAttributes
+    let s: AtrioActivityAttributes.ContentState
     let stale: Bool
     @Environment(\.activityFamily) private var family
     var body: some View {
@@ -235,7 +235,7 @@ struct OrigenLockScreen: View {
                         Spacer()
                         JobDetail(s: s).font(.subheadline.weight(.semibold)).foregroundStyle(tint)
                     }
-                    Text(stale && s.state == "run" ? "Abre ATRIO para ver cómo va" : (s.sub ?? "")).font(.subheadline).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+                    Text(stale && s.state == "run" ? "Abre Atrio para ver cómo va" : (s.sub ?? "")).font(.subheadline).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
                     if s.state == "run", let p = s.progress { ProgressView(value: max(0.02, min(1, p))).tint(tint) }
                 }
             }

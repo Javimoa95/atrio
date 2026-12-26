@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * VisionClaude Channel for Claude Code.
+ * Atrio Channel for Claude Code.
  *
  * Bridges an iOS app (camera + voice + Meta Ray-Ban glasses) into a running
  * Claude Code session via the MCP channel contract. Messages from the phone
@@ -27,8 +27,8 @@ import { join, extname, basename } from 'path'
 import type { ServerWebSocket } from 'bun'
 
 // ── Config ──────────────────────────────────────────────────────────────────
-const PORT = Number(process.env.VISIONCLAUDE_PORT ?? 18790)
-const STATE_DIR = join(homedir(), '.claude', 'channels', 'visionclaude')
+const PORT = Number(process.env.ATRIO_PORT ?? 18790)
+const STATE_DIR = join(homedir(), '.claude', 'channels', 'atrio')
 const INBOX_DIR = join(STATE_DIR, 'inbox')    // images from phone
 const OUTBOX_DIR = join(STATE_DIR, 'outbox')  // files from Claude
 const ENV_FILE = join(STATE_DIR, '.env')
@@ -61,7 +61,7 @@ function loadOrCreateToken(): string {
   writeFileSync(tokenFile, token, { mode: 0o600 })
   return token
 }
-const CHANNEL_TOKEN = process.env.VISIONCLAUDE_TOKEN ?? loadOrCreateToken()
+const CHANNEL_TOKEN = process.env.ATRIO_TOKEN ?? loadOrCreateToken()
 
 // The master token can be replaced on disk ("Desvincular todos" in the hub): re-read it when the file changes.
 // Each iPhone linked with a QR gets its own key instead (JARVIS writes its SHA-256 to app-devices.json); removing it unlinks that phone.
@@ -70,7 +70,7 @@ const DEVICES_FILE = join(STATE_DIR, 'app-devices.json')
 let master = { mtime: -1, token: CHANNEL_TOKEN }
 let devices = { mtime: -1, hashes: new Set<string>() }
 function masterToken(): string {
-  if (process.env.VISIONCLAUDE_TOKEN) return CHANNEL_TOKEN
+  if (process.env.ATRIO_TOKEN) return CHANNEL_TOKEN
   try {
     const m = statSync(TOKEN_FILE).mtimeMs
     if (m !== master.mtime) { const t = readFileSync(TOKEN_FILE, 'utf8').trim(); if (t.length >= 16) master = { mtime: m, token: t } }
@@ -104,7 +104,7 @@ function isLocalRequest(req: Request, server: { requestIP(r: Request): { address
 // features don't need this server restarted). DENY always wins, whatever the file says.
 const PHONE_ROUTES = join(import.meta.dir, '..', 'hub', 'phone-routes.json')
 const PHONE_DENY = [
-  /^\/claude/, /^\/cc\//, /^\/shutdown/, /^\/quit/, /^\/window/, /^\/ui$/, /^\/service\/visionclaude\/(start|stop|restart|visible|hide)/,
+  /^\/claude/, /^\/cc\//, /^\/shutdown/, /^\/quit/, /^\/window/, /^\/ui$/, /^\/service\/atrio\/(start|stop|restart|visible|hide)/,
   /^\/service\/tunnel\/stop/, /^\/service\/jarvis\/stop/, /^\/wa(\/|$)/, /^\/integrations\/(save|disconnect|toggle)/,
   /^\/pair/, /^\/devices/, /key/i, /token/i, /secret/i,
 ]
@@ -182,7 +182,7 @@ function broadcast(m: WireOut) {
 }
 
 function log(msg: string) {
-  process.stderr.write(`[visionclaude] ${msg}\n`)
+  process.stderr.write(`[atrio] ${msg}\n`)
 }
 
 // ── ElevenLabs TTS ──────────────────────────────────────────────────────────
@@ -221,16 +221,16 @@ async function generateTTS(text: string): Promise<string | undefined> {
 
 // ── MCP Channel Server ──────────────────────────────────────────────────────
 const mcp = new Server(
-  { name: 'visionclaude', version: '1.0.0' },
+  { name: 'atrio', version: '1.0.0' },
   {
     capabilities: {
       tools: {},
       experimental: { 'claude/channel': {} },
     },
     instructions: [
-      'VisionClaude bridges an iOS app with camera, voice, and Meta Ray-Ban glasses.',
+      'Atrio bridges an iOS app with camera, voice, and Meta Ray-Ban glasses.',
       '',
-      'Messages arrive as <channel source="visionclaude" ...>.',
+      'Messages arrive as <channel source="atrio" ...>.',
       'If the tag has a file_path attribute, Read that file — it is an image from the phone camera or glasses.',
       '',
       'IMPORTANT VISION INSTRUCTIONS:',
@@ -295,7 +295,7 @@ mcp.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: 'reply',
-      description: 'Send a text reply to the VisionClaude iOS app. If ElevenLabs is configured, TTS audio is generated automatically.',
+      description: 'Send a text reply to the Atrio iOS app. If ElevenLabs is configured, TTS audio is generated automatically.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -426,7 +426,7 @@ const DEFAULT_HUB_CONFIG: HubConfig = {
     { name: 'example.org', url: 'https://example.org' },
     { name: 'example.com', url: 'https://example.com' },
     { name: 'shop.example.com', url: 'https://shop.example.com' },
-    { name: 'origen.example.com', url: 'https://origen.example.com/health' },
+    { name: 'atrio.example.com', url: 'https://atrio.example.com/health' },
   ],
   weather: { name: 'Madrid', lat: 40.4168, lon: -3.7038 },
 }
@@ -483,12 +483,12 @@ async function hubStatus() {
       return { ok: p.ok, ms: p.ms, error: p.error, data }
     })(),
     cached('tunnel', 20_000, async () => {
-      const base = process.env.VISIONCLAUDE_PUBLIC_URL ?? 'https://origen.example.com'
+      const base = process.env.ATRIO_PUBLIC_URL ?? 'https://atrio.example.com'
       const p = await probe(`${base}/health`, 6000)
       return { url: base, ok: p.ok, ms: p.ms, status: p.status, error: p.error }
     }),
     cached('sites', 60_000, () => Promise.all(cfg.sites.map(async s => {
-      const p = await probe(s.url, 8000, { headers: { 'user-agent': 'VisionClaude-Hub/1.0' } })
+      const p = await probe(s.url, 8000, { headers: { 'user-agent': 'Atrio-Hub/1.0' } })
       return { name: s.name, url: s.url, ok: p.ok, status: p.status, ms: p.ms, location: p.location, error: p.error, checkedAt: Date.now() }
     }))),
     cached('weather', 10 * 60_000, async () => {
@@ -508,7 +508,7 @@ async function hubStatus() {
   for (const ws of clients) if (ws.readyState === 1) (clientKind.get(ws) === 'hub' ? hubClients++ : appClients++)
   return {
     now: Date.now(),
-    visionclaude: {
+    atrio: {
       uptime: Math.round((Date.now() - startedAt) / 1000),
       appClients, hubClients,
       tts: !!ELEVENLABS_KEY,
@@ -568,7 +568,7 @@ Bun.serve({
           if (net.family === 'IPv4' && !net.internal) (isVirtual ? virtual : ips).push(net.address)
         }
       }
-      return Response.json({ ips: [...ips, ...virtual], preferred: ips[0] ?? virtual[0] ?? 'unknown', remote: process.env.VISIONCLAUDE_PUBLIC_URL ?? null })
+      return Response.json({ ips: [...ips, ...virtual], preferred: ips[0] ?? virtual[0] ?? 'unknown', remote: process.env.ATRIO_PUBLIC_URL ?? null })
     }
 
     // ── Token endpoint (localhost only — so user can grab it) ────────
@@ -720,11 +720,11 @@ Bun.serve({
       try {
         const r = await fetch('http://127.0.0.1:18800' + url.pathname, { signal: AbortSignal.timeout(10000) })
         return new Response(await r.text(), { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/plain', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer' } })
-      } catch { return new Response('ATRIO no responde ahora mismo', { status: 502 }) }
+      } catch { return new Response('Atrio no responde ahora mismo', { status: 502 }) }
     }
-    // ── iPhone app (ATRIO tabs). Token required; an allowlist of hub routes passes through ──
+    // ── iPhone app (Atrio tabs). Token required; an allowlist of hub routes passes through ──
     // Left out on purpose: Claude Code chat, hub shutdown, and anything that would cut the app's own path
-    // (stopping/restarting VisionClaude — this server — or stopping the tunnel).
+    // (stopping/restarting Atrio — this server — or stopping the tunnel).
     if (url.pathname.startsWith('/app/')) {
       if (!checkAuth(req)) return unauthorized()
       const sub = url.pathname.slice('/app'.length)
@@ -736,7 +736,7 @@ Bun.serve({
           return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' } })
         } catch { return new Response('El hub del PC no responde', { status: 502 }) }
       }
-      const svc = sub.match(/^\/service\/(jarvis|tunnel)\/(start|stop|restart|autostart)$/) || sub.match(/^\/service\/(visionclaude)\/(autostart)$/)
+      const svc = sub.match(/^\/service\/(jarvis|tunnel)\/(start|stop|restart|autostart)$/) || sub.match(/^\/service\/(atrio)\/(autostart)$/)
       const ok = (req.method === 'GET' && (['/life', '/status', '/sites', '/mail', '/mail/msg', '/mail/counts', '/calendar', '/shops', '/shop', '/tickets', '/reinstall', '/cp/overview', '/cp/votes'].includes(sub) || /^\/logs\/(jarvis|tunnel|hub)$/.test(sub) || /^\/cp\/tickets\/\d+$/.test(sub)))
         || (req.method === 'POST' && (['/life/step', '/life/habit', '/life/name', '/sites/check', '/claude-usage/refresh', '/credits/refresh', '/start-all', '/jarvis/call'].includes(sub)
           || (!!svc && !(svc[1] === 'tunnel' && svc[2] === 'stop'))
@@ -772,7 +772,7 @@ Bun.serve({
       } catch { return Response.json({ error: 'El hub del PC no responde' }, { status: 502 }) }
     }
     // ── PC hub (this PC only) ───────────────────────────────────────────
-    // The hub is its own program now (ATRIO HUB, port 18800)
+    // The hub is its own program now (Atrio HUB, port 18800)
     if (url.pathname === '/hub' || url.pathname === '/hub/') {
       return Response.redirect('http://localhost:18800/', 302)
     }
@@ -848,7 +848,7 @@ Bun.serve({
   },
 })
 
-log(`🚀 VisionClaude channel running on http://0.0.0.0:${PORT}`)
+log(`🚀 Atrio channel running on http://0.0.0.0:${PORT}`)
 log(`   WebSocket: ws://localhost:${PORT}/ws`)
 log(`   Health:    http://localhost:${PORT}/health`)
 log(`   Upload:    POST http://localhost:${PORT}/upload`)
@@ -864,7 +864,7 @@ log(`   Enter token in iOS app → Settings → Channel Token`)
 const dashboardUrl = `http://localhost:${PORT}/hub`
 const chromeExe = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe']
   .find(p => existsSync(p))
-const openCommand = true // the separate ATRIO HUB opens itself; don't open a window from here
+const openCommand = true // the separate Atrio HUB opens itself; don't open a window from here
   ? ['cmd.exe', '/c', 'rem']
   : process.platform === 'win32'
   ? (chromeExe ? [chromeExe, `--app=${dashboardUrl}`, '--start-fullscreen'] : ['cmd.exe', '/c', 'start', '', dashboardUrl])

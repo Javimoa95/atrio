@@ -1,10 +1,10 @@
-// ATRIO · Correo: real mail accounts (Gmail, iCloud, Outlook, Yahoo or any IMAP server) for the Trabajo hub.
+// Atrio · Correo: real mail accounts (Gmail, iCloud, Outlook, Yahoo or any IMAP server) for the Trabajo hub.
 // Read, search, folders (real server folders), move, flag, delete (to the account's trash) and send.
 //
 // Safety:
-//  - each account uses an app password the user creates and types in ATRIO themselves;
+//  - each account uses an app password the user creates and types in Atrio themselves;
 //  - passwords stay in hub/data/mail-accounts.json on this PC and are never sent back to any page;
-//  - reached from the phone only through VisionClaude's token-checked /app/* allowlist (hub/phone-routes.json).
+//  - reached from the phone only through Atrio's token-checked /app/* allowlist (hub/phone-routes.json).
 import { ImapFlow } from 'imapflow'
 import nodemailer from 'nodemailer'
 import MailComposer from 'nodemailer/lib/mail-composer'

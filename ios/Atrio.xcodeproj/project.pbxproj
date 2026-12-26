@@ -1,0 +1,704 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10CA110CA110CA110CA20001 /* PhoneCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA10001 /* PhoneCore.swift */; };
+		10CA110CA110CA110CA20002 /* PhoneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA10002 /* PhoneStore.swift */; };
+		10CA110CA110CA110CA40001 /* hub-sistemas.html in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30001 /* hub-sistemas.html */; };
+		10CA110CA110CA110CA40002 /* hub-trabajo.html in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30002 /* hub-trabajo.html */; };
+		10CA110CA110CA110CA40003 /* hub-banca.html in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30003 /* hub-banca.html */; };
+		10CA110CA110CA110CA40004 /* hub-ocio.html in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30004 /* hub-ocio.html */; };
+		10CA110CA110CA110CA40005 /* leaflet.js in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30005 /* leaflet.js */; };
+		10CA110CA110CA110CA40006 /* leaflet.css in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110CA110CA110CA30006 /* leaflet.css */; };
+		A1C0FFEE0000000000000011 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE0000000000000001 /* AppIcon60x60@2x.png */; };
+		A1C0FFEE0000000000000012 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE0000000000000002 /* AppIcon60x60@3x.png */; };
+		0B0D43D05DD7AA9061DBBC52 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 56D471E4C1D0316E974B9E9D /* MWDATCore */; };
+		1A238EAD9D1126CF37177585 /* ClaudeConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0730CD29BE25A17AA11DBD6B /* ClaudeConfig.swift */; };
+		25A8B74F9507C6E8039685DE /* SessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FAB5518FCC84C79B8DCA9A /* SessionViewModel.swift */; };
+		26DF4D6AB4300A244E2F9993 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = F89EE55D2F5EFD824C5EAAA1 /* MWDATCamera */; };
+		2F08588A0FA5377BED01C1DB /* FrameSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704D8A46187AD105F8BE0E3F /* FrameSource.swift */; };
+		469CFAAD6292414FB1833B6F /* ModeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F97A69C4B33A208E5B740199 /* ModeManager.swift */; };
+		513C996089182BCDA9EC21E6 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6399D29511D56878F01F5204 /* CameraManager.swift */; };
+		6405C8BC1770E52F7FF48717 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8607622DE3C3A56C5185B5 /* SpeechManager.swift */; };
+		724F434A533F1D7D63507D0A /* ClaudeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3069E25AC77AD72DFEB548 /* ClaudeBridge.swift */; };
+		7B9EB5C35AA99FFC8E91F8B2 /* RayBanManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0160BE25F91F5DE8B717653 /* RayBanManager.swift */; };
+		83375B61622FFB28135BDCA2 /* TranscriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BC356D66DFF1B96A3C1699 /* TranscriptView.swift */; };
+		856B82DACC849A0DC24A9525 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B5455D3CE56E037F92BB98 /* SettingsView.swift */; };
+		95E4B95F9EF6DC5CB78C8148 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1533204F4B0090BB686560D /* AudioSessionManager.swift */; };
+		98363E750004AD195EEF95DE /* VisionMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B211DB3670DC6B1096A7F0 /* VisionMode.swift */; };
+		9864E1522823865D7292FA82 /* AtrioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D80B4A559F7D180D8DCE6033 /* AtrioApp.swift */; };
+		A2C392605B594915241F310C /* ChatModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485A5E24F72ECE1BCAB326AD /* ChatModels.swift */; };
+		C7D9F412F3607F657FC2F90A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D88A83F09D5107BD2F91B6 /* ContentView.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* HoyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* HoyView.swift */; };
+		B1B2C3D4E5F60718293A4B5C /* SistemasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F60718293A4B5D /* SistemasView.swift */; };
+		C1B2C3D4E5F60718293A4B5C /* ConexionesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F60718293A4B5D /* ConexionesView.swift */; };
+		E1B2C3D4E5F60718293A4B5C /* RutasCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B2C3D4E5F60718293A4B5D /* RutasCore.swift */; };
+		E2B2C3D4E5F60718293A4B5C /* RutasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B2C3D4E5F60718293A4B5D /* RutasView.swift */; };
+		E3B2C3D4E5F60718293A4B5C /* RutasMore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B2C3D4E5F60718293A4B5D /* RutasMore.swift */; };
+		F4C3D4E5F60718293A4B5C6D /* RutasBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4C3D4E5F60718293A4B5C6E /* RutasBridge.swift */; };
+		F5C3D4E5F60718293A4B5C7D /* HubSnap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C3D4E5F60718293A4B5C7E /* HubSnap.swift */; };
+		A1B2C3D4E5F6071829304B01 /* HubWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304B02 /* HubWebView.swift */; };
+		E4B2C3D4E5F60718293A4B5C /* RutasActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B2C3D4E5F60718293A4B5D /* RutasActivity.swift */; };
+		E5B2C3D4E5F60718293A4B5C /* RideActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2C3D4E5F60718293A4B5D /* RideActivityAttributes.swift */; };
+		F0F0F0F0F0F0F0F0F0F00001 /* RutasWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F0F0F0F0F0F0F0F0F00002 /* RutasWidget.swift */; };
+		F0F0F0F0F0F0F0F0F0F00003 /* RideActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2C3D4E5F60718293A4B5D /* RideActivityAttributes.swift */; };
+		F0F0F0F0F0F0F0F0F0F00004 /* RutasWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0F0F0F0F0F0F0F0F0F00005 /* RutasWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D1A0D1A0D1A0D1A0D1A00001 /* DiaCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0D1A0D1A0D1A0D1A00002 /* DiaCore.swift */; };
+		D1A0D1A0D1A0D1A0D1A00003 /* DiaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0D1A0D1A0D1A0D1A00004 /* DiaWidget.swift */; };
+		1A7A51A7A51A7A51A7A50001 /* LatasCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7A51A7A51A7A51A7A50002 /* LatasCore.swift */; };
+		1A7A51A7A51A7A51A7A50003 /* LatasCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7A51A7A51A7A51A7A50002 /* LatasCore.swift */; };
+		1A7A51A7A51A7A51A7A50004 /* LatasWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7A51A7A51A7A51A7A50005 /* LatasWidget.swift */; };
+		1A7A51A7A51A7A51A7A50006 /* Latas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7A51A7A51A7A51A7A50007 /* Latas.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10CA110CA110CA110CA10001 /* PhoneCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCore.swift; sourceTree = "<group>"; };
+		10CA110CA110CA110CA10002 /* PhoneStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneStore.swift; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30001 /* hub-sistemas.html */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/hub-sistemas.html"; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30002 /* hub-trabajo.html */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/hub-trabajo.html"; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30003 /* hub-banca.html */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/hub-banca.html"; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30004 /* hub-ocio.html */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/hub-ocio.html"; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30005 /* leaflet.js */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/leaflet.js"; sourceTree = "<group>"; };
+		10CA110CA110CA110CA30006 /* leaflet.css */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Hub/leaflet.css"; sourceTree = "<group>"; };
+		A1C0FFEE0000000000000001 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = file; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
+		A1C0FFEE0000000000000002 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = file; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		04B5455D3CE56E037F92BB98 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		0730CD29BE25A17AA11DBD6B /* ClaudeConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeConfig.swift; sourceTree = "<group>"; };
+		3F3069E25AC77AD72DFEB548 /* ClaudeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeBridge.swift; sourceTree = "<group>"; };
+		43B211DB3670DC6B1096A7F0 /* VisionMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionMode.swift; sourceTree = "<group>"; };
+		485A5E24F72ECE1BCAB326AD /* ChatModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModels.swift; sourceTree = "<group>"; };
+		57FAB5518FCC84C79B8DCA9A /* SessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionViewModel.swift; sourceTree = "<group>"; };
+		6399D29511D56878F01F5204 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
+		704D8A46187AD105F8BE0E3F /* FrameSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameSource.swift; sourceTree = "<group>"; };
+		8206037DFED6213BCCDF3719 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		92D88A83F09D5107BD2F91B6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5D /* HoyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoyView.swift; sourceTree = "<group>"; };
+		B1B2C3D4E5F60718293A4B5D /* SistemasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SistemasView.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F60718293A4B5D /* ConexionesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConexionesView.swift; sourceTree = "<group>"; };
+		E1B2C3D4E5F60718293A4B5D /* RutasCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasCore.swift; sourceTree = "<group>"; };
+		E2B2C3D4E5F60718293A4B5D /* RutasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasView.swift; sourceTree = "<group>"; };
+		E3B2C3D4E5F60718293A4B5D /* RutasMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasMore.swift; sourceTree = "<group>"; };
+		F4C3D4E5F60718293A4B5C6E /* RutasBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasBridge.swift; sourceTree = "<group>"; };
+		F5C3D4E5F60718293A4B5C7E /* HubSnap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubSnap.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6071829304B02 /* HubWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubWebView.swift; sourceTree = "<group>"; };
+		E4B2C3D4E5F60718293A4B5D /* RutasActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasActivity.swift; sourceTree = "<group>"; };
+		E5B2C3D4E5F60718293A4B5D /* RideActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideActivityAttributes.swift; sourceTree = "<group>"; };
+		98E55A0878E3210165D23655 /* Atrio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Atrio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0BC356D66DFF1B96A3C1699 /* TranscriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptView.swift; sourceTree = "<group>"; };
+		D1533204F4B0090BB686560D /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
+		D80B4A559F7D180D8DCE6033 /* AtrioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtrioApp.swift; sourceTree = "<group>"; };
+		ED8607622DE3C3A56C5185B5 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
+		F0160BE25F91F5DE8B717653 /* RayBanManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RayBanManager.swift; sourceTree = "<group>"; };
+		F97A69C4B33A208E5B740199 /* ModeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeManager.swift; sourceTree = "<group>"; };
+		F0F0F0F0F0F0F0F0F0F00002 /* RutasWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RutasWidget.swift; sourceTree = "<group>"; };
+		F0F0F0F0F0F0F0F0F0F00006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F0F0F0F0F0F0F0F0F0F00005 /* RutasWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RutasWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1A0D1A0D1A0D1A0D1A00002 /* DiaCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaCore.swift; sourceTree = "<group>"; };
+		D1A0D1A0D1A0D1A0D1A00004 /* DiaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaWidget.swift; sourceTree = "<group>"; };
+		1A7A51A7A51A7A51A7A50002 /* LatasCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatasCore.swift; sourceTree = "<group>"; };
+		1A7A51A7A51A7A51A7A50005 /* LatasWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatasWidget.swift; sourceTree = "<group>"; };
+		1A7A51A7A51A7A51A7A50007 /* Latas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Latas.swift; sourceTree = "<group>"; };
+		1A7A51A7A51A7A51A7A50008 /* RutasWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RutasWidget.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D6A8C524AC7E81672D6C6835 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B0D43D05DD7AA9061DBBC52 /* MWDATCore in Frameworks */,
+				26DF4D6AB4300A244E2F9993 /* MWDATCamera in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F0F0F0F0F0F0F0F0F00007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F0F0F0F0F0F0F0F0F0F00008 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F0F0F0F0F0F0F0F0F0F00004 /* RutasWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		F0F0F0F0F0F0F0F0F0F00009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ED22C830246B55416593B99A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0F0F0F0F0F0F0F0F0F00010;
+			remoteInfo = RutasWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXGroup section */
+		0874139E64E32E93EA1F8905 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				485A5E24F72ECE1BCAB326AD /* ChatModels.swift */,
+				0730CD29BE25A17AA11DBD6B /* ClaudeConfig.swift */,
+				F97A69C4B33A208E5B740199 /* ModeManager.swift */,
+				43B211DB3670DC6B1096A7F0 /* VisionMode.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1AC8D3445CECE9610F600843 = {
+			isa = PBXGroup;
+			children = (
+				D6D2B4AD3101E6AB77E04BA6 /* Atrio */,
+				F0F0F0F0F0F0F0F0F0F00011 /* RutasWidget */,
+				A89D041F911DC9E0739EB6C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		954913A80229FAA275E99FD1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				92D88A83F09D5107BD2F91B6 /* ContentView.swift */,
+				A1B2C3D4E5F60718293A4B5D /* HoyView.swift */,
+				B1B2C3D4E5F60718293A4B5D /* SistemasView.swift */,
+				C1B2C3D4E5F60718293A4B5D /* ConexionesView.swift */,
+				E1B2C3D4E5F60718293A4B5D /* RutasCore.swift */,
+				E2B2C3D4E5F60718293A4B5D /* RutasView.swift */,
+				E3B2C3D4E5F60718293A4B5D /* RutasMore.swift */,
+				F4C3D4E5F60718293A4B5C6E /* RutasBridge.swift */,
+				F5C3D4E5F60718293A4B5C7E /* HubSnap.swift */,
+				1A7A51A7A51A7A51A7A50007 /* Latas.swift */,
+				10CA110CA110CA110CA10001 /* PhoneCore.swift */,
+				10CA110CA110CA110CA10002 /* PhoneStore.swift */,
+				A1B2C3D4E5F6071829304B02 /* HubWebView.swift */,
+				E4B2C3D4E5F60718293A4B5D /* RutasActivity.swift */,
+				E5B2C3D4E5F60718293A4B5D /* RideActivityAttributes.swift */,
+				04B5455D3CE56E037F92BB98 /* SettingsView.swift */,
+				D0BC356D66DFF1B96A3C1699 /* TranscriptView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9C4E27CA92ADAE4EF85CCFDD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				57FAB5518FCC84C79B8DCA9A /* SessionViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A89D041F911DC9E0739EB6C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98E55A0878E3210165D23655 /* Atrio.app */,
+				F0F0F0F0F0F0F0F0F0F00005 /* RutasWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BCA54CF6CF615CFD7E8C7D4D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D1533204F4B0090BB686560D /* AudioSessionManager.swift */,
+				6399D29511D56878F01F5204 /* CameraManager.swift */,
+				3F3069E25AC77AD72DFEB548 /* ClaudeBridge.swift */,
+				704D8A46187AD105F8BE0E3F /* FrameSource.swift */,
+				F0160BE25F91F5DE8B717653 /* RayBanManager.swift */,
+				ED8607622DE3C3A56C5185B5 /* SpeechManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CC8DB6193D768868734D8483 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		D6D2B4AD3101E6AB77E04BA6 /* Atrio */ = {
+			isa = PBXGroup;
+			children = (
+				D80B4A559F7D180D8DCE6033 /* AtrioApp.swift */,
+				A1C0FFEE0000000000000001 /* AppIcon60x60@2x.png */,
+				A1C0FFEE0000000000000002 /* AppIcon60x60@3x.png */,
+				10CA110CA110CA110CA30001 /* hub-sistemas.html */,
+				10CA110CA110CA110CA30002 /* hub-trabajo.html */,
+				10CA110CA110CA110CA30003 /* hub-banca.html */,
+				10CA110CA110CA110CA30004 /* hub-ocio.html */,
+				10CA110CA110CA110CA30005 /* leaflet.js */,
+				10CA110CA110CA110CA30006 /* leaflet.css */,
+				8206037DFED6213BCCDF3719 /* Info.plist */,
+				0874139E64E32E93EA1F8905 /* Models */,
+				CC8DB6193D768868734D8483 /* Preview Content */,
+				BCA54CF6CF615CFD7E8C7D4D /* Services */,
+				9C4E27CA92ADAE4EF85CCFDD /* ViewModels */,
+				954913A80229FAA275E99FD1 /* Views */,
+			);
+			path = Atrio;
+			sourceTree = "<group>";
+		};
+		F0F0F0F0F0F0F0F0F0F00011 /* RutasWidget */ = {
+			isa = PBXGroup;
+			children = (
+				F0F0F0F0F0F0F0F0F0F00002 /* RutasWidget.swift */,
+				D1A0D1A0D1A0D1A0D1A00004 /* DiaWidget.swift */,
+				D1A0D1A0D1A0D1A0D1A00002 /* DiaCore.swift */,
+				1A7A51A7A51A7A51A7A50002 /* LatasCore.swift */,
+				1A7A51A7A51A7A51A7A50005 /* LatasWidget.swift */,
+				1A7A51A7A51A7A51A7A50008 /* RutasWidget.entitlements */,
+				F0F0F0F0F0F0F0F0F0F00006 /* Info.plist */,
+			);
+			path = RutasWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		19BFFEED1742A8DB7B08397C /* Atrio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BF935B040D1DD32A45D840D1 /* Build configuration list for PBXNativeTarget "Atrio" */;
+			buildPhases = (
+				6FBE7C83F638E053828BBF68 /* Sources */,
+				5D924432B9626EA5F32286BC /* Resources */,
+				D6A8C524AC7E81672D6C6835 /* Frameworks */,
+				F0F0F0F0F0F0F0F0F0F00008 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F0F0F0F0F0F0F0F0F0F00012 /* PBXTargetDependency */,
+			);
+			name = Atrio;
+			packageProductDependencies = (
+				56D471E4C1D0316E974B9E9D /* MWDATCore */,
+				F89EE55D2F5EFD824C5EAAA1 /* MWDATCamera */,
+			);
+			productName = Atrio;
+			productReference = 98E55A0878E3210165D23655 /* Atrio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F0F0F0F0F0F0F0F0F0F00010 /* RutasWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0F0F0F0F0F0F0F0F0F00013 /* Build configuration list for PBXNativeTarget "RutasWidget" */;
+			buildPhases = (
+				F0F0F0F0F0F0F0F0F0F00014 /* Sources */,
+				F0F0F0F0F0F0F0F0F0F00007 /* Frameworks */,
+				F0F0F0F0F0F0F0F0F0F00015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RutasWidget;
+			productName = RutasWidget;
+			productReference = F0F0F0F0F0F0F0F0F0F00005 /* RutasWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ED22C830246B55416593B99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = E98FB211CB3D4B4671DFCB6E /* Build configuration list for PBXProject "Atrio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1AC8D3445CECE9610F600843;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				361638BCA9B14020698AECCB /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A89D041F911DC9E0739EB6C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				19BFFEED1742A8DB7B08397C /* Atrio */,
+				F0F0F0F0F0F0F0F0F0F00010 /* RutasWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5D924432B9626EA5F32286BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C0FFEE0000000000000011 /* AppIcon60x60@2x.png in Resources */,
+				A1C0FFEE0000000000000012 /* AppIcon60x60@3x.png in Resources */,
+				10CA110CA110CA110CA40001 /* hub-sistemas.html in Resources */,
+				10CA110CA110CA110CA40002 /* hub-trabajo.html in Resources */,
+				10CA110CA110CA110CA40003 /* hub-banca.html in Resources */,
+				10CA110CA110CA110CA40004 /* hub-ocio.html in Resources */,
+				10CA110CA110CA110CA40005 /* leaflet.js in Resources */,
+				10CA110CA110CA110CA40006 /* leaflet.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F0F0F0F0F0F0F0F0F00015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6FBE7C83F638E053828BBF68 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95E4B95F9EF6DC5CB78C8148 /* AudioSessionManager.swift in Sources */,
+				513C996089182BCDA9EC21E6 /* CameraManager.swift in Sources */,
+				A2C392605B594915241F310C /* ChatModels.swift in Sources */,
+				724F434A533F1D7D63507D0A /* ClaudeBridge.swift in Sources */,
+				1A238EAD9D1126CF37177585 /* ClaudeConfig.swift in Sources */,
+				9864E1522823865D7292FA82 /* AtrioApp.swift in Sources */,
+				C7D9F412F3607F657FC2F90A /* ContentView.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* HoyView.swift in Sources */,
+				B1B2C3D4E5F60718293A4B5C /* SistemasView.swift in Sources */,
+				C1B2C3D4E5F60718293A4B5C /* ConexionesView.swift in Sources */,
+				E1B2C3D4E5F60718293A4B5C /* RutasCore.swift in Sources */,
+				E2B2C3D4E5F60718293A4B5C /* RutasView.swift in Sources */,
+				E3B2C3D4E5F60718293A4B5C /* RutasMore.swift in Sources */,
+				F4C3D4E5F60718293A4B5C6D /* RutasBridge.swift in Sources */,
+				F5C3D4E5F60718293A4B5C7D /* HubSnap.swift in Sources */,
+				1A7A51A7A51A7A51A7A50006 /* Latas.swift in Sources */,
+				10CA110CA110CA110CA20001 /* PhoneCore.swift in Sources */,
+				10CA110CA110CA110CA20002 /* PhoneStore.swift in Sources */,
+				1A7A51A7A51A7A51A7A50001 /* LatasCore.swift in Sources */,
+				A1B2C3D4E5F6071829304B01 /* HubWebView.swift in Sources */,
+				E4B2C3D4E5F60718293A4B5C /* RutasActivity.swift in Sources */,
+				E5B2C3D4E5F60718293A4B5C /* RideActivityAttributes.swift in Sources */,
+				2F08588A0FA5377BED01C1DB /* FrameSource.swift in Sources */,
+				469CFAAD6292414FB1833B6F /* ModeManager.swift in Sources */,
+				7B9EB5C35AA99FFC8E91F8B2 /* RayBanManager.swift in Sources */,
+				25A8B74F9507C6E8039685DE /* SessionViewModel.swift in Sources */,
+				856B82DACC849A0DC24A9525 /* SettingsView.swift in Sources */,
+				6405C8BC1770E52F7FF48717 /* SpeechManager.swift in Sources */,
+				83375B61622FFB28135BDCA2 /* TranscriptView.swift in Sources */,
+				98363E750004AD195EEF95DE /* VisionMode.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F0F0F0F0F0F0F0F0F00014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F0F0F0F0F0F0F0F0F00001 /* RutasWidget.swift in Sources */,
+				D1A0D1A0D1A0D1A0D1A00003 /* DiaWidget.swift in Sources */,
+				D1A0D1A0D1A0D1A0D1A00001 /* DiaCore.swift in Sources */,
+				1A7A51A7A51A7A51A7A50003 /* LatasCore.swift in Sources */,
+				1A7A51A7A51A7A51A7A50004 /* LatasWidget.swift in Sources */,
+				F0F0F0F0F0F0F0F0F0F00003 /* RideActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F0F0F0F0F0F0F0F0F0F00012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0F0F0F0F0F0F0F0F0F00010 /* RutasWidget */;
+			targetProxy = F0F0F0F0F0F0F0F0F0F00009 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1DB8F1A88168E8128E80CA53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		46CC0894771E7101D063C88B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				COMPRESS_PNG_FILES = NO;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Atrio/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Atrio/Atrio.entitlements;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.atrio.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7A9AB89A3533E9E5F1916E8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EF8DE802157F3E08DB6DFAB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				COMPRESS_PNG_FILES = NO;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Atrio/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Atrio/Atrio.entitlements;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.atrio.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F0F0F0F0F0F0F0F0F0F00016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RutasWidget/RutasWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RutasWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.atrio.app.RutasWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F0F0F0F0F0F0F0F0F0F00017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RutasWidget/RutasWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RutasWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.atrio.app.RutasWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BF935B040D1DD32A45D840D1 /* Build configuration list for PBXNativeTarget "Atrio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF8DE802157F3E08DB6DFAB6 /* Debug */,
+				46CC0894771E7101D063C88B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E98FB211CB3D4B4671DFCB6E /* Build configuration list for PBXProject "Atrio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DB8F1A88168E8128E80CA53 /* Debug */,
+				7A9AB89A3533E9E5F1916E8B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0F0F0F0F0F0F0F0F0F00013 /* Build configuration list for PBXNativeTarget "RutasWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0F0F0F0F0F0F0F0F0F00016 /* Debug */,
+				F0F0F0F0F0F0F0F0F0F00017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		361638BCA9B14020698AECCB /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/facebook/meta-wearables-dat-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 0.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		56D471E4C1D0316E974B9E9D /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 361638BCA9B14020698AECCB /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		F89EE55D2F5EFD824C5EAAA1 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 361638BCA9B14020698AECCB /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = ED22C830246B55416593B99A /* Project object */;
+}

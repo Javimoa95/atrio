@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "atrio": { "command": "bun", "args": ["run", "channel/server.ts"] }
+  }
+}

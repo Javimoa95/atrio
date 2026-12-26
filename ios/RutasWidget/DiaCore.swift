@@ -25,8 +25,8 @@ struct DiaDatos: Equatable {
 }
 
 struct Jornada: Equatable {
-    enum Origen { case calendario, habitual, libre }
-    var origen: Origen
+    enum Atrio { case calendario, habitual, libre }
+    var atrio: Atrio
     var turnos: [DateInterval] = []
     /// Title of an all-day work event: it says something about the day, but not the hours.
     var aviso: String?
@@ -68,12 +68,12 @@ enum Dia {
         let festivo = hoy.contains(where: esFestivo)
         let turnos = trabajo.filter { !$0.todoElDia }.map { DateInterval(start: $0.inicio, end: max($0.inicio, $0.fin)) }.sorted { $0.start < $1.start }
         let aviso = trabajo.first { $0.todoElDia }?.titulo
-        if !turnos.isEmpty { return Jornada(origen: .calendario, turnos: turnos, aviso: aviso, festivo: festivo) }
-        if let aviso { return Jornada(origen: .calendario, aviso: aviso, festivo: festivo) }
-        if cal.isDateInWeekend(dia) { return Jornada(origen: .libre, festivo: festivo) }
+        if !turnos.isEmpty { return Jornada(atrio: .calendario, turnos: turnos, aviso: aviso, festivo: festivo) }
+        if let aviso { return Jornada(atrio: .calendario, aviso: aviso, festivo: festivo) }
+        if cal.isDateInWeekend(dia) { return Jornada(atrio: .libre, festivo: festivo) }
         let a = cal.date(bySettingHour: entradaHabitual.0, minute: entradaHabitual.1, second: 0, of: dia)!
         let b = cal.date(bySettingHour: salidaHabitual.0, minute: salidaHabitual.1, second: 0, of: dia)!
-        return Jornada(origen: .habitual, turnos: [DateInterval(start: a, end: b)], festivo: festivo)
+        return Jornada(atrio: .habitual, turnos: [DateInterval(start: a, end: b)], festivo: festivo)
     }
 
     static func hora(_ d: Date, _ cal: Calendar) -> String {
@@ -89,7 +89,7 @@ enum Dia {
 
     /// How sure the hours are. Empty when they come from the calendar.
     private static func matiz(_ j: Jornada, permiso: Bool) -> String {
-        guard j.origen == .habitual else { return "" }
+        guard j.atrio == .habitual else { return "" }
         if !permiso { return "sin ver tu calendario" }
         return j.festivo ? "es festivo, confírmalo" : "horario habitual"
     }

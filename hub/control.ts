@@ -1,4 +1,4 @@
-// ATRIO · full control of the PC from the phone: a real terminal and the live screen with touch/keyboard input.
+// Atrio · full control of the PC from the phone: a real terminal and the live screen with touch/keyboard input.
 //
 // These are the most powerful things the phone can do, so they need more than the channel token:
 //  - a CONTROL KEY, a random secret made on the iPhone and kept there behind Face ID;
@@ -42,7 +42,7 @@ async function askOnPc(k: Key) {
   asking = true
   const name = k.name.replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 40) || 'iPhone'
   const msg = `"${name}" pide CONTROL TOTAL de este PC desde el móvil:\nterminal, ratón, teclado y pantalla en directo.\n\nCódigo en el móvil: ${k.code}\n\nSi no lo has pedido tú, pulsa No.\n¿Lo permites?`
-  const s = `Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('${msg.replace(/'/g, "''")}', 'ATRIO · Permitir control', 'YesNo', 'Warning', 'Button2', [System.Windows.Forms.MessageBoxOptions]::DefaultDesktopOnly)`
+  const s = `Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('${msg.replace(/'/g, "''")}', 'Atrio · Permitir control', 'YesNo', 'Warning', 'Button2', [System.Windows.Forms.MessageBoxOptions]::DefaultDesktopOnly)`
   try {
     const r = await ps(s, 180_000)
     if (/^Yes/m.test(r.out.trim())) { k.approved = true; delete k.code; event('sistemas', `control desde "${k.name}" aprobado en el PC`, 'warn'); await save() }
@@ -78,7 +78,7 @@ async function openTerm(body: any) {
     cmd = mk(f); title = basename(f); cwd = dirname(f)
   } else { const s = SHELLS[body.shell] || SHELLS.ps; cmd = s.cmd; title = s.title }
   const proc = Bun.spawn(['conhost.exe', '--headless', '--width', String(cols), '--height', String(rows), '--', ...cmd],
-    { cwd, stdin: 'pipe', stdout: 'pipe', stderr: 'pipe', env: { ...process.env, ATRIO_REMOTE: '1' } })
+    { cwd, stdin: 'pipe', stdout: 'pipe', stderr: 'pipe', env: { ...process.env, Atrio_REMOTE: '1' } })
   const t: Term = { id: crypto.randomUUID().slice(0, 8), title, proc, buf: '', base: 0, started: Date.now(), lastRead: Date.now(), exited: null, waiters: new Set() }
   const wake = () => { for (const w of t.waiters) w(); t.waiters.clear() }
   ;(async () => {

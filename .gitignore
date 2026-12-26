@@ -14,7 +14,7 @@ chrome-profile/
 *.bak*
 *.log
 *.ipa
-ios/ClaudeVision/Hub/*.html
+ios/Atrio/Hub/*.html
 hub/config.json
 hub/.hub-key
-ios/ClaudeVision/Hub/*
+ios/Atrio/Hub/*

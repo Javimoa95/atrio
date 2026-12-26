@@ -1,4 +1,4 @@
-// ATRIO · Ocio › Latas: the energy drink log.
+// Atrio · Ocio › Latas: the energy drink log.
 //
 //  The iPhone takes the photo on its own (no PC needed) and sends it when it reaches this PC. Then, here:
 //   1. a barcode already known → that drink, nothing else to do

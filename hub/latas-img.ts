@@ -1,4 +1,4 @@
-// ATRIO · Ocio › Latas: from a product photo to just the can, on nothing (transparent), upright and trimmed.
+// Atrio · Ocio › Latas: from a product photo to just the can, on nothing (transparent), upright and trimmed.
 //  - studio(): photos on a plain background. The background is removed from the edges inwards.
 //  - quad():   any other photo, from the can's four corners: straightened and cut with a can's outline.
 // Pictures are decoded and encoded by ffmpeg (already used by the hub); the pixels are handled here.

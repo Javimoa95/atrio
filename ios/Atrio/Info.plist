@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Atrio muestra y edita tu calendario en el hub Trabajo.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Atrio muestra y edita tus recordatorios en el hub Trabajo.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Atrio muestra y edita tu calendario en el hub Trabajo.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Atrio muestra y edita tus recordatorios en el hub Trabajo.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Atrio muestra en Trabajo tus pasos, actividad, entrenos y sueño. Solo lee, nunca escribe en Salud.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Atrio usa Face ID antes de dejarte usar la terminal o controlar la pantalla de tu PC.</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Atrio</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIcon60x60</string>
+			</array>
+		</dict>
+	</dict>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>atrio-glasses</string>
+				<string>atrio</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fb-viewapp</string>
+		<string>instagram-stories</string>
+	</array>
+	<key>MWDAT</key>
+	<dict>
+		<key>Analytics</key>
+		<dict>
+			<key>OptOut</key>
+			<true/>
+		</dict>
+		<key>AppLinkURLScheme</key>
+		<string>atrio-glasses://</string>
+		<key>ClientToken</key>
+		<string>YOUR_META_CLIENT_TOKEN</string>
+		<key>MetaAppID</key>
+		<string>YOUR_META_APP_ID</string>
+		<key>TeamID</key>
+		<string>$(DEVELOPMENT_TEAM)</string>
+	</dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Atrio uses Bluetooth to connect to Meta Ray-Ban Smart Glasses.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Atrio uses Bluetooth to receive audio from Meta Ray-Ban Smart Glasses.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_http._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Atrio usa la cámara para las fotos de tus latas, para las gafas y para escanear el QR que vincula la app con tu PC.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Atrio connects to the Claude Gateway server on your local network.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Con «Siempre», Atrio sigue grabando la ruta con la pantalla apagada y la empieza sola al conectar CarPlay.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Atrio usa tu ubicación para grabar tus rutas en coche y moto.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Atrio needs microphone access for voice conversations with Claude.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Atrio detecta cuándo vas conduciendo para proponerte grabar la ruta en moto.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Para guardar en Fotos la tarjeta de tu ruta y las fotos de tus latas.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Para crear el álbum Latas y guardar en él las fotos de tus latas.</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.example.atrio.latas.sync</string>
+	</array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Atrio uses speech recognition to transcribe your voice for Claude.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>bluetooth-peripheral</string>
+		<string>external-accessory</string>
+		<string>fetch</string>
+		<string>location</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedExternalAccessoryProtocols</key>
+	<array>
+		<string>com.meta.ar.wearable</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

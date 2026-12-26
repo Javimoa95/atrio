@@ -1,5 +1,6 @@
 <h1 align="center">atrio</h1>
 <p align="center"><b>Your own PC, in your pocket.</b><br>Four hand-made hubs on your iPhone, served by a computer you own.</p>
+<p align="center"><b>For iPhone only</b> (no Android) · <b>You need a Mac</b> to install it</p>
 <p align="center">English · <a href="README.es.md">Español</a></p>
 
 <p align="center"><img src="docs/hubs.png" alt="Work, padel and energy drink screens on three phones" width="100%"></p>
@@ -25,7 +26,10 @@ Habits, notes, padel and the drink log are kept on the iPhone and sync back when
 ## Status
 An early, personal project that now welcomes others.
 - The screens are in **Spanish** for now. An English translation is the most wanted contribution.
-- The server has been used on **Windows** only.
+- **iPhone only.** There is no Android version.
+- **Installing the app needs a Mac** with Xcode. From Windows you would need extra third-party tools, not covered here.
+- The server has only been used on **Windows**.
+- The Mac install steps are new: nobody has followed them on a Mac yet. Please report what breaks.
 - Some widgets (calendar, Gmail, Spotify, WhatsApp) come from a separate assistant app that is not included. Without it they show as not connected.
 - Every service is optional: you add your own keys in the app.
 

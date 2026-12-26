@@ -1,5 +1,5 @@
 {
-  "_note": "Extra hub routes the iPhone app may call through origen.example.com/app/*. Read live by channel/server.ts. Its built-in deny list always wins. /ctl/* additionally needs a Face ID control key approved on the PC (hub/control.ts).",
+  "_note": "Extra hub routes the iPhone app may call through atrio.example.com/app/*. Read live by channel/server.ts. Its built-in deny list always wins. /ctl/* additionally needs a Face ID control key approved on the PC (hub/control.ts).",
   "get": [
     "^/sys/net$",
     "^/sys/screen$",

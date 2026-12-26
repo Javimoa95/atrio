@@ -76,10 +76,10 @@ struct LatasVista: View {
 
 struct LatasWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "OrigenLatas", provider: LatasProveedor()) { e in
+        StaticConfiguration(kind: "AtrioLatas", provider: LatasProveedor()) { e in
             LatasVista(r: e.r)
                 .containerBackground(for: .widget) { LinearGradient(colors: [Color(red: 14/255, green: 44/255, blue: 30/255), Color(red: 5/255, green: 16/255, blue: 11/255)], startPoint: .topLeading, endPoint: .bottomTrailing) }
-                .widgetURL(URL(string: "origen://hub/ocio/latas"))
+                .widgetURL(URL(string: "atrio://hub/ocio/latas"))
         }
         .configurationDisplayName("Latas")
         .description("Las bebidas energéticas del mes y lo que te han costado.")

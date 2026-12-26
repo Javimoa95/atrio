@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es">
-<head><meta name="origen-v" content="202612261032">
+<head><meta name="atrio-v" content="202612261032">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#2a221d">
-<title>Sistemas · ATRIO</title>
+<title>Sistemas · Atrio</title>
 <style>
 :root {
   --txt: #fff; --dim: rgba(255,255,255,.68); --faint: rgba(255,255,255,.42); --hair: rgba(255,255,255,.14);
@@ -233,7 +233,7 @@ pre.log { margin: 0; font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; w
 #login { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 24px; }
 #login.on { display: grid; }
 
-/* ── home pill (back to ATRIO) ── */
+/* ── home pill (back to Atrio) ── */
 #home { position: fixed; z-index: 7; left: 12px; top: calc(var(--st) + 6px); height: 34px; padding: 0 13px 0 9px; border-radius: 17px; display: none; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--acc); transition: transform .3s var(--spring), opacity .25s; }
 #home.on { display: inline-flex; } #home svg { width: 16px; height: 16px; } #home:active { transform: scale(.92); }
 body.pushed #home, body.pushed #nav { opacity: 0; pointer-events: none; }
@@ -316,7 +316,7 @@ body:has(.ovl.on) #app, body:has(.ovl.on) #tabs, body:has(.ovl.on) #home { visib
   <section class="page on" id="p-estado">
     <div class="lt"><div><h1>Sistemas</h1><p id="sub">Conectando con tu PC…</p></div></div>
     <div class="card glass" id="health"><div class="skel"></div></div>
-    <button class="card glass" id="gafas" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.25,.35,1)" onclick="this.style.transform='scale(.97)';setTimeout(()=>this.style.transform='',180);if(!native({type:'native',screen:'gafas'}))toast('Las gafas se abren desde la app ATRIO')"><span style="width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5h19M4 10.5l.6 4.2a2.5 2.5 0 0 0 2.5 2.1h1.6a2.5 2.5 0 0 0 2.4-1.8l.4-1.4a.5.5 0 0 1 1 0l.4 1.4a2.5 2.5 0 0 0 2.4 1.8h1.6a2.5 2.5 0 0 0 2.5-2.1l.6-4.2"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px;font-weight:650">Gafas</b><small style="display:block;color:var(--dim);font-size:13px">Lo que ves, con ATRIO · cámara y voz</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="opacity:.45"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="card glass" id="gafas" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.25,.35,1)" onclick="this.style.transform='scale(.97)';setTimeout(()=>this.style.transform='',180);if(!native({type:'native',screen:'gafas'}))toast('Las gafas se abren desde la app Atrio')"><span style="width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5h19M4 10.5l.6 4.2a2.5 2.5 0 0 0 2.5 2.1h1.6a2.5 2.5 0 0 0 2.4-1.8l.4-1.4a.5.5 0 0 1 1 0l.4 1.4a2.5 2.5 0 0 0 2.4 1.8h1.6a2.5 2.5 0 0 0 2.5-2.1l.6-4.2"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px;font-weight:650">Gafas</b><small style="display:block;color:var(--dim);font-size:13px">Lo que ves, con Atrio · cámara y voz</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="opacity:.45"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="card glass" id="pc"><div class="skel"></div><div class="skel"></div></div>
     <div class="card glass" id="svcs"><div class="skel"></div><div class="skel"></div></div>
     <div class="card glass" id="webs"><div class="skel"></div></div>
@@ -357,12 +357,12 @@ body:has(.ovl.on) #app, body:has(.ovl.on) #tabs, body:has(.ovl.on) #home { visib
 <div id="sheet" class="glass"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="viewer"><img alt=""><button class="close glass" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div id="login"><div class="card glass" style="width:100%;max-width:380px"><div class="ch"><h2>Clave de ATRIO</h2></div>
-  <p style="color:var(--dim);margin:0 0 12px;font-size:14px">Abre esta pantalla desde la app ATRIO. En un navegador, pega la clave del canal.</p>
+<div id="login"><div class="card glass" style="width:100%;max-width:380px"><div class="ch"><h2>Clave de Atrio</h2></div>
+  <p style="color:var(--dim);margin:0 0 12px;font-size:14px">Abre esta pantalla desde la app Atrio. En un navegador, pega la clave del canal.</p>
   <input class="field" id="tokIn" type="password" style="width:100%;height:48px;border-radius:14px;border:0;outline:0;padding:0 14px;background:rgba(0,0,0,.25);margin-bottom:12px">
   <button class="btn acc big" id="tokGo">Entrar</button></div></div>
 
-<button id="home" class="glass" aria-label="Volver a ATRIO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>ATRIO</button>
+<button id="home" class="glass" aria-label="Volver a Atrio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Atrio</button>
 
 <section id="push"><div class="pn"><button class="back" id="pBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="pBackT">Estado</span></button><b id="pTitle"></b></div><div class="pb" id="pBody"></div></section>
 
@@ -382,11 +382,11 @@ body:has(.ovl.on) #app, body:has(.ovl.on) #tabs, body:has(.ovl.on) #home { visib
 
 <script>
 "use strict";
-// ═══ bridge to the native ATRIO app (falls back to the browser) ═══════════════
-const NATIVE = window.webkit?.messageHandlers?.origen;
+// ═══ bridge to the native Atrio app (falls back to the browser) ═══════════════
+const NATIVE = window.webkit?.messageHandlers?.atrio;
 const native = (m) => { try { NATIVE?.postMessage(m); return !!NATIVE; } catch { return false; } };
 const haptic = (k = "light") => native({ type: "haptic", style: k });
-let TOKEN = window.ATRIO?.token || localStorage.getItem("origen-token") || "";
+let TOKEN = window.Atrio?.token || localStorage.getItem("atrio-token") || "";
 const BASE = "/app";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -394,10 +394,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // ═══ COPIA SIN CONEXIÓN ═══════════════════════════════════════════════════════
 // Every good answer to a screen's own GET is kept (in the app if it has the "snap" capability, else until the page closes).
 // When the PC can't be reached the last copy is served instead and a bar under the title says so. Nothing is written offline.
-const SNAP = { off: !!window.ATRIO?.saved, at: {}, page: window.ATRIO?.saved?.at || 0 };
+const SNAP = { off: !!window.Atrio?.saved, at: {}, page: window.Atrio?.saved?.at || 0 };
 {
   const KEEP = /^\/(status|reinstall|sites\/detail|sys\/net|widgets\/one|files\/(roots|list)|uiasset\/)/, PRE = ["/status", "/files/roots", "/sys/net"], NOTE = { registro: "Ves los últimos avisos guardados." }, DOWN = "El hub del PC no responde";
-  const net = window.fetch.bind(window), R = window.webkit?.messageHandlers?.origenR, disk = !!R && (window.ATRIO?.caps || []).includes("snap"), mem = new Map();
+  const net = window.fetch.bind(window), R = window.webkit?.messageHandlers?.atrioR, disk = !!R && (window.Atrio?.caps || []).includes("snap"), mem = new Map();
   const tell = (m) => disk ? Promise.resolve(R.postMessage({ type: "snap", ...m })).catch(() => null) : Promise.resolve(null);
   const sorry = (post) => new Response(JSON.stringify({ error: post ? "Sin conexión con tu PC: no se ha guardado" : "Sin conexión con tu PC" }), { status: 503, headers: { "content-type": "application/json" } });
   const here = () => { try { return page; } catch { return ""; } };
@@ -417,7 +417,7 @@ const SNAP = { off: !!window.ATRIO?.saved, at: {}, page: window.ATRIO?.saved?.at
   async function ping() { if (document.visibilityState !== "visible" || navigator.onLine === false) return false;
     try { const r = await net(BASE + "/reinstall", { headers: { authorization: "Bearer " + TOKEN }, cache: "no-store", signal: AbortSignal.timeout(7000) }); if (await isDown(r)) return false; setOff(false); return true; } catch {
       // the app reaches the PC and this page doesn't: open the PC's own page instead of the one kept on the phone
-      if ((window.ATRIO?.caps || []).includes("store")) { const r = await Promise.resolve(R.postMessage({ type: "store", op: "sync" })).catch(() => null); if (r?.ok && ++back === 2) native({ type: "fresh" }); }
+      if ((window.Atrio?.caps || []).includes("store")) { const r = await Promise.resolve(R.postMessage({ type: "store", op: "sync" })).catch(() => null); if (r?.ok && ++back === 2) native({ type: "fresh" }); }
       return false; } }
   async function keep(key, r) {
     const body = await r.clone().text().catch(() => ""), ct = r.headers.get("content-type") || ""; if (!body || body.length > 3e6) return;
@@ -467,10 +467,10 @@ async function api(path, body) {
   return j;
 }
 function showLogin() { $("login").classList.add("on"); }
-$("tokGo").onclick = () => { TOKEN = $("tokIn").value.trim(); localStorage.setItem("origen-token", TOKEN); $("login").classList.remove("on"); refresh(); };
+$("tokGo").onclick = () => { TOKEN = $("tokIn").value.trim(); localStorage.setItem("atrio-token", TOKEN); $("login").classList.remove("on"); refresh(); };
 
 // On the iPhone the real island area is drawn natively (above the clock and battery); Live Activities carry long jobs.
-const ISL = () => (window.ATRIO?.caps || []).includes("island");
+const ISL = () => (window.Atrio?.caps || []).includes("island");
 const live = (o) => ISL() && native({ type: "live", ...o });
 let toastT;
 // toast(text, kind?, {sub, progress 0..1, hold ms}) — kind "err", "busy" (or text ending in "…"), else done
@@ -608,13 +608,13 @@ let cf = null;
 function issues() {
   const s = status, out = [];
   const sv = s.services || {};
-  if (sv.visionclaude?.waiting) out.push({ lvl: "warn", t: "VisionClaude espera tu Enter", s: "Las gafas no responden hasta que lo aceptes", btn: `<button class="btn acc" data-act="enter">${IC.keyb}Abrir</button>` });
-  for (const [id, name] of [["jarvis", "JARVIS"], ["tunnel", "El túnel"], ["visionclaude", "VisionClaude"]]) if (sv[id] && !sv[id].running) out.push({ lvl: "bad", t: `${name} está apagado`, s: sv[id].detail || "", btn: id !== "visionclaude" ? `<button class="btn acc" data-svc="${id}" data-op="start">${IC.play}Encender</button>` : "" });
-  if (sv.tunnel?.running && sv.tunnel.health && !sv.tunnel.health.ok) out.push({ lvl: "bad", t: "origen.example.com no responde", s: "El túnel está encendido pero no llega a internet", btn: `<button class="btn" data-svc="tunnel" data-op="restart">${IC.restart}Reiniciar</button>` });
+  if (sv.atrio?.waiting) out.push({ lvl: "warn", t: "Atrio espera tu Enter", s: "Las gafas no responden hasta que lo aceptes", btn: `<button class="btn acc" data-act="enter">${IC.keyb}Abrir</button>` });
+  for (const [id, name] of [["jarvis", "JARVIS"], ["tunnel", "El túnel"], ["atrio", "Atrio"]]) if (sv[id] && !sv[id].running) out.push({ lvl: "bad", t: `${name} está apagado`, s: sv[id].detail || "", btn: id !== "atrio" ? `<button class="btn acc" data-svc="${id}" data-op="start">${IC.play}Encender</button>` : "" });
+  if (sv.tunnel?.running && sv.tunnel.health && !sv.tunnel.health.ok) out.push({ lvl: "bad", t: "atrio.example.com no responde", s: "El túnel está encendido pero no llega a internet", btn: `<button class="btn" data-svc="tunnel" data-op="restart">${IC.restart}Reiniciar</button>` });
   for (const w of s.sites || []) if (w.last && !w.last.ok) out.push({ lvl: "bad", t: `${w.name} está caída`, s: w.last.error || `Error ${w.last.status}`, btn: "" });
   for (const w of s.sites || []) if (w.tlsExpires) { const d = (Date.parse(w.tlsExpires) - Date.now()) / 864e5; if (d < 14) out.push({ lvl: "warn", t: `El certificado de ${w.name} caduca en ${Math.max(0, Math.round(d))} días`, s: "", btn: "" }); }
   const pc = s.pc; if (pc?.disk && pc.disk.free / pc.disk.total < .08) out.push({ lvl: "warn", t: "Te queda poco disco", s: bytes(pc.disk.free) + " libres", btn: "" });
-  if (reinstall?.expiresAt) { const d = (reinstall.expiresAt - Date.now()) / 864e5; if (d < 1.5) out.push({ lvl: d < 0 ? "bad" : "warn", t: d < 0 ? "La app ATRIO ha caducado" : "La app ATRIO caduca pronto", s: "Reinstálala desde el PC (Reinstalar ATRIO)", btn: "" }); }
+  if (reinstall?.expiresAt) { const d = (reinstall.expiresAt - Date.now()) / 864e5; if (d < 1.5) out.push({ lvl: d < 0 ? "bad" : "warn", t: d < 0 ? "La app Atrio ha caducado" : "La app Atrio caduca pronto", s: "Reinstálala desde el PC (Reinstalar Atrio)", btn: "" }); }
   if ((s.claude?.fiveHour?.pct ?? 0) >= 90) out.push({ lvl: "warn", t: `Claude al ${s.claude.fiveHour.pct}% (5 h)`, s: "Se reinicia a las " + hm(s.claude.fiveHour.resetsAt), btn: "" });
   return out;
 }
@@ -636,8 +636,8 @@ function renderEstado() {
     return `<div class="row"><div class="gl">${ic}</div><div class="t"><b>${name}</b><small>${esc(x.running ? (x.waiting ? "esperando tu Enter" : sub || x.detail || "funcionando") : "apagado")}</small></div><span class="dot ${lvl}"></span>${actions}</div>`; };
   $("svcs").innerHTML = `<div class="ch"><h2>Servicios</h2></div>
     ${svcRow("jarvis", "JARVIS", IC.jarvis, `${s.jarvis?.model?.replace("claude-", "") || ""} · ${s.jarvis?.memories ?? 0} recuerdos`, `<button class="btn" data-svc="jarvis" data-op="${sv.jarvis?.running ? "restart" : "start"}" aria-label="Reiniciar JARVIS">${sv.jarvis?.running ? IC.restart : IC.play}</button>`)}
-    ${svcRow("visionclaude", "VisionClaude", IC.glasses, `gafas · ${s.vc?.appClients ? "app conectada" : "app sin conectar"}`, sv.visionclaude?.waiting ? `<button class="btn acc" data-act="enter">${IC.keyb}</button>` : "")}
-    ${svcRow("tunnel", "Túnel", IC.tunnel, sv.tunnel?.health ? `origen.example.com · ${sv.tunnel.health.ms} ms` : "cloudflared", `<button class="btn" data-svc="tunnel" data-op="${sv.tunnel?.running ? "restart" : "start"}" aria-label="Reiniciar túnel">${sv.tunnel?.running ? IC.restart : IC.play}</button>`)}`;
+    ${svcRow("atrio", "Atrio", IC.glasses, `gafas · ${s.vc?.appClients ? "app conectada" : "app sin conectar"}`, sv.atrio?.waiting ? `<button class="btn acc" data-act="enter">${IC.keyb}</button>` : "")}
+    ${svcRow("tunnel", "Túnel", IC.tunnel, sv.tunnel?.health ? `atrio.example.com · ${sv.tunnel.health.ms} ms` : "cloudflared", `<button class="btn" data-svc="tunnel" data-op="${sv.tunnel?.running ? "restart" : "start"}" aria-label="Reiniciar túnel">${sv.tunnel?.running ? IC.restart : IC.play}</button>`)}`;
   renderWebs();
   // Claude
   const c = s.claude || {};
@@ -646,7 +646,7 @@ function renderEstado() {
   // App
   if (reinstall?.expiresAt) {
     const left = (reinstall.expiresAt - Date.now()) / 864e5, pct = Math.max(0, Math.min(100, left / 7 * 100));
-    $("appc").innerHTML = `<div class="ch"><h2>App ATRIO</h2></div><div class="row"><div class="gl">${IC.phone}</div><div class="t"><b>${left < 0 ? "Caducada" : `Caduca en ${left < 1 ? Math.round(left * 24) + " h" : Math.floor(left) + " días"}`}</b><small>Reinstalar antes del ${day(reinstall.remindAt || reinstall.expiresAt)}</small></div></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+    $("appc").innerHTML = `<div class="ch"><h2>App Atrio</h2></div><div class="row"><div class="gl">${IC.phone}</div><div class="t"><b>${left < 0 ? "Caducada" : `Caduca en ${left < 1 ? Math.round(left * 24) + " h" : Math.floor(left) + " días"}`}</b><small>Reinstalar antes del ${day(reinstall.remindAt || reinstall.expiresAt)}</small></div></div><div class="bar"><i style="width:${pct}%"></i></div>`;
   } else $("appc").style.display = "none";
 }
 function renderWebs() {
@@ -848,11 +848,11 @@ async function loadLog() {
   const r = document.documentElement, probe = document.createElement("div");
   probe.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden"; document.body.appendChild(probe);
   const envTop = probe.offsetHeight; probe.remove();
-  const ins = window.ATRIO?.insets;
+  const ins = window.Atrio?.insets;
   if (ins) { r.style.setProperty("--st", ins.top + "px"); r.style.setProperty("--sb", ins.bottom + "px"); }
-  else if (window.ATRIO?.native && !envTop) { const h = Math.max(screen.height, screen.width); r.style.setProperty("--st", (h >= 874 ? 62 : h >= 852 ? 59 : h >= 812 ? 47 : 20) + "px"); r.style.setProperty("--sb", (h >= 812 ? 34 : 0) + "px"); }
+  else if (window.Atrio?.native && !envTop) { const h = Math.max(screen.height, screen.width); r.style.setProperty("--st", (h >= 874 ? 62 : h >= 852 ? 59 : h >= 812 ? 47 : 20) + "px"); r.style.setProperty("--sb", (h >= 812 ? 34 : 0) + "px"); }
 })();
-if ((window.ATRIO?.v || 0) >= 2) { $("home").classList.add("on"); $("home").onclick = () => native({ type: "close" }); }
+if ((window.Atrio?.v || 0) >= 2) { $("home").classList.add("on"); $("home").onclick = () => native({ type: "close" }); }
 
 if (window.visualViewport) {   // pop-up sheets: live inside the visible part above the keyboard and scroll there, so fields and buttons stay reachable
   const sh = $("sheet");
@@ -1012,18 +1012,18 @@ async function openSite(name) {
 
 // ═══ control: Face ID key, approved once on the PC ═══════════════════════════════
 let CK = null;
-const NATIVE_R = window.webkit?.messageHandlers?.origenR;
+const NATIVE_R = window.webkit?.messageHandlers?.atrioR;
 async function controlKey() {
   if (CK) return CK;
   if (NATIVE_R) { const r = await NATIVE_R.postMessage({ type: "controlKey" }); if (!r?.key) throw new Error(r?.error || "Face ID cancelado"); CK = r.key; }
-  else { CK = localStorage.getItem("origen-ck"); if (!CK) { const a = new Uint8Array(32); crypto.getRandomValues(a); CK = [...a].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("origen-ck", CK); } }
+  else { CK = localStorage.getItem("atrio-ck"); if (!CK) { const a = new Uint8Array(32); crypto.getRandomValues(a); CK = [...a].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("atrio-ck", CK); } }
   const s = await api("/ctl/state", { ck: CK });
   if (!s.approved) await enroll();
   return CK;
 }
 function enroll() {
   return new Promise(async (res, rej) => {
-    let r; try { r = await api("/ctl/enroll", { ck: CK, name: window.ATRIO?.device || (NATIVE ? "iPhone" : "Navegador") }); } catch (x) { CK = null; return rej(x); }
+    let r; try { r = await api("/ctl/enroll", { ck: CK, name: window.Atrio?.device || (NATIVE ? "iPhone" : "Navegador") }); } catch (x) { CK = null; return rej(x); }
     if (r.approved) return res();
     let done = false;
     sheet(`<h3>Aprueba este móvil en el PC</h3><div class="sub">Por seguridad, la terminal y el control de la pantalla necesitan tu permiso <b>una vez</b> en el propio PC. Ha salido una ventana allí: comprueba que el código coincide y pulsa <b>Sí</b>.</div>
@@ -1224,7 +1224,7 @@ addEventListener("resize", () => L.on && layoutLive());
 
 // ═══ boot ═════════════════════════════════════════════════════════════════════
 function refresh() { ({ estado: loadEstado, red: loadRed, archivos: () => loadFiles(files.path, 0, !!files.path), registro: loadLog })[page]?.(); }
-window.origenOpen = (p) => go(p);   // the app can deep-link: origen://hub/sistemas/red
+window.atrioOpen = (p) => go(p);   // the app can deep-link: atrio://hub/sistemas/red
 const startPage = new URLSearchParams(location.search).get("p") || location.hash.slice(1) || localStorage.getItem("sis-page") || "estado";
 if (!TOKEN) showLogin();
 go(startPage, true);

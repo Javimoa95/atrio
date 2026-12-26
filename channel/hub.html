@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATRIO · HUB</title>
+<title>Atrio · HUB</title>
 <style>
   :root {
     --bg: #03060c;
@@ -170,7 +170,7 @@
     <div class="brand">
       <div class="logo"></div>
       <div>
-        <h1>ATRIO<span>//</span>HUB</h1>
+        <h1>Atrio<span>//</span>HUB</h1>
         <div class="sub" id="host">sistema</div>
       </div>
     </div>
@@ -193,7 +193,7 @@
         <div class="rows" id="j-rows"></div>
       </section>
       <section class="panel grow">
-        <div class="ph"><h2>VisionClaude</h2><span class="meta" id="vc-up">—</span></div>
+        <div class="ph"><h2>Atrio</h2><span class="meta" id="vc-up">—</span></div>
         <div class="hero"><span class="dot" id="vc-dot"></span><span class="big" id="vc-state">Comprobando…</span></div>
         <div class="rows" id="vc-rows"></div>
       </section>
@@ -298,7 +298,7 @@ async function poll() {
     const r = await fetch("/hub/api/status", { cache: "no-store" });
     s = await r.json();
   } catch (e) {
-    $("tick").textContent = "sin conexión con el servidor VisionClaude";
+    $("tick").textContent = "sin conexión con el servidor Atrio";
     $("tick").style.color = "var(--bad)";
     return;
   }
@@ -340,8 +340,8 @@ async function poll() {
     $("j-rows").innerHTML = row("Servidor", "localhost:3000 no responde", "bad") + row("Arranque", "Iniciar-JARVIS.cmd", "");
   }
 
-  // VisionClaude
-  const v = s.visionclaude, t = s.tunnel;
+  // Atrio
+  const v = s.atrio, t = s.tunnel;
   const glassesRecent = v.lastGlassesFrameAt && Date.now() - v.lastGlassesFrameAt < 10 * 60e3;
   $("vc-dot").className = "dot " + (v.appClients ? "ok" : "warn");
   $("vc-state").textContent = v.appClients ? "iPhone conectado" : "Esperando al iPhone";
@@ -399,7 +399,7 @@ async function poll() {
 }
 poll(); setInterval(poll, 5000);
 
-// ── chat with Claude (VisionClaude channel) ─────────────────────────────
+// ── chat with Claude (Atrio channel) ─────────────────────────────
 const log = $("log"), input = $("input"), sendBtn = $("send");
 const HIST_KEY = "hub-chat-v1";
 let history = [];
@@ -439,7 +439,7 @@ function add(role, text) {
 function setThinking(on) {
   $("thinking").classList.toggle("on", on);
   clearTimeout(pendingTimer);
-  if (on) pendingTimer = setTimeout(() => { setThinking(false); add("sys", "Sin respuesta en 3 minutos. Mira si la ventana de Claude (VisionClaude) está pidiendo un permiso."); }, 180000);
+  if (on) pendingTimer = setTimeout(() => { setThinking(false); add("sys", "Sin respuesta en 3 minutos. Mira si la ventana de Claude (Atrio) está pidiendo un permiso."); }, 180000);
 }
 function setConn(state) {
   const map = { open: ["ok", "conectado"], connecting: ["warn", "conectando"], closed: ["bad", "desconectado"] };

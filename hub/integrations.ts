@@ -1,4 +1,4 @@
-// ATRIO · Conexiones: services you log in to, shown as widgets in the HUD.
+// Atrio · Conexiones: services you log in to, shown as widgets in the HUD.
 // Keys and tokens stay in hub/data/integrations.json on this PC; the page only ever sees "connected: yes/no".
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'fs'
 import { join } from 'path'
@@ -19,7 +19,7 @@ const DEFS: Def[] = [
   { id: 'notion', name: 'Notion', icon: '📝', group: 'Tu día', kind: 'jarvis', ttl: 300, desc: 'Tus alertas pendientes de Notion (las mismas que te recuerda JARVIS).',
     help: ['Usa la integración de Notion de JARVIS (NOTION_TOKEN en su .env).'] },
   { id: 'gmail', name: 'Gmail', icon: '✉️', group: 'Tu día', kind: 'jarvis', ttl: 90, desc: 'Tus últimos correos, destacados e importantes, con buscador. Página propia: Correo.',
-    help: ['Usa el mismo inicio de sesión de Google que el calendario, con permiso de solo lectura para Gmail.', '1) Activa la API de Gmail en tu proyecto de Google Cloud (botón de abajo).', '2) Pulsa «Conectar Google» y acepta el permiso de Gmail.', 'ATRIO solo lee: nunca envía, borra ni cambia correos.'],
+    help: ['Usa el mismo inicio de sesión de Google que el calendario, con permiso de solo lectura para Gmail.', '1) Activa la API de Gmail en tu proyecto de Google Cloud (botón de abajo).', '2) Pulsa «Conectar Google» y acepta el permiso de Gmail.', 'Atrio solo lee: nunca envía, borra ni cambia correos.'],
     link: { label: 'Activar API de Gmail', url: 'https://console.cloud.google.com/apis/library/gmail.googleapis.com' } },
   { id: 'whatsapp', name: 'WhatsApp', icon: '💬', group: 'Tu día', kind: 'jarvis', ttl: 60, desc: 'Tus chats con buscador; respondes desde el HUD y siempre te pide confirmación. Página propia: WhatsApp.',
     help: ['Usa la sesión de WhatsApp de JARVIS.', 'Para vincularla: pulsa «Configurar» y escanea el QR desde WhatsApp → Dispositivos vinculados.'] },
@@ -28,19 +28,19 @@ const DEFS: Def[] = [
     help: ['Abre Todoist en la web → Ajustes → Integraciones → Desarrollador.', 'Copia el «Token de la API» y pégalo aquí.'], link: { label: 'Abrir ajustes de Todoist', url: 'https://app.todoist.com/app/settings/integrations/developer' } },
   { id: 'strava', name: 'Strava', icon: '🏃', group: 'Salud', kind: 'oauth', ttl: 600, desc: 'Tus últimos entrenamientos y la semana. Puede marcar «Gimnasio» solo cuando entrenas.',
     fields: [{ key: 'clientId', label: 'Client ID', ph: '123456' }, { key: 'clientSecret', label: 'Client Secret', secret: true }, { key: 'autoGym', label: 'Marcar «Gimnasio» al entrenar (sí/no)', ph: 'sí' }],
-    help: ['Entra en strava.com/settings/api y crea una aplicación (gratis).', 'Nombre: ATRIO · Sitio web: http://localhost · Dominio de devolución: localhost', 'Copia aquí el Client ID y el Client Secret, guarda y pulsa «Iniciar sesión en Strava».'],
+    help: ['Entra en strava.com/settings/api y crea una aplicación (gratis).', 'Nombre: Atrio · Sitio web: http://localhost · Dominio de devolución: localhost', 'Copia aquí el Client ID y el Client Secret, guarda y pulsa «Iniciar sesión en Strava».'],
     link: { label: 'Crear app en Strava', url: 'https://www.strava.com/settings/api' } },
   { id: 'github', name: 'GitHub', icon: '🐙', group: 'Trabajo', kind: 'token', ttl: 180, desc: 'Notificaciones sin leer, tus pull requests abiertos y lo último de tus repos.',
     fields: [{ key: 'token', label: 'Token personal', ph: 'ghp_… o github_pat_…', secret: true }],
     help: ['GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token.', 'Marca solo «notifications» y «read:user» (y «repo» si quieres ver repos privados).', 'Copia el token y pégalo aquí.'],
-    link: { label: 'Crear token en GitHub', url: 'https://github.com/settings/tokens/new?description=ATRIO%20HUB&scopes=notifications,read:user' } },
+    link: { label: 'Crear token en GitHub', url: 'https://github.com/settings/tokens/new?description=Atrio%20HUB&scopes=notifications,read:user' } },
   { id: 'stripe', name: 'Stripe', icon: '💳', group: 'Negocio', kind: 'token', ttl: 300, desc: 'Ventas de hoy y del mes y el saldo. Página propia «Stripe»: varias tiendas, países, productos y horas.',
     fields: [{ key: 'token', label: 'Clave restringida (solo lectura)', ph: 'rk_live_…', secret: true }, { key: 'shopName', label: 'Nombre de la tienda', ph: 'Tienda principal' }],
     help: ['Stripe → Desarrolladores → Claves de API → «Crear clave restringida».', 'Permisos de solo LECTURA: Balance, Charges, Customers, Checkout Sessions, Products, Prices, Disputes. Nada de escritura.', 'Pega la clave rk_live_… aquí. Nunca uses la clave secreta sk_.'],
     link: { label: 'Abrir claves de Stripe', url: 'https://dashboard.stripe.com/apikeys' } },
   { id: 'myshop', name: 'Mi tienda', icon: '👟', group: 'Negocio', kind: 'token', ttl: 120, desc: 'Tu panel de admin de shop.example.com: tickets, votaciones, opiniones y suscriptores. Página propia: Mi tienda.',
     fields: [{ key: 'url', label: 'Web', ph: 'https://shop.example.com' }, { key: 'user', label: 'Usuario de admin', ph: 'admin' }, { key: 'password', label: 'Contraseña de admin', secret: true }],
-    help: ['Usa el mismo usuario y contraseña que en shop.example.com/admin.', 'Se guardan solo en este PC. ATRIO abre sesión igual que el panel (dura 12 h) y la renueva sola.'],
+    help: ['Usa el mismo usuario y contraseña que en shop.example.com/admin.', 'Se guardan solo en este PC. Atrio abre sesión igual que el panel (dura 12 h) y la renueva sola.'],
     link: { label: 'Abrir admin de Mi tienda', url: 'https://shop.example.com/admin' } },
   { id: 'tickets', name: 'Tickets', icon: '🎫', group: 'Negocio', kind: 'free', ttl: 120, desc: 'Tickets pendientes de Mi tienda y disputas de Stripe. Te avisa en el móvil cuando llega uno nuevo.',
     fields: [{ key: 'notify', label: 'Avisarme en el móvil (sí/no)', ph: 'sí' }],
@@ -96,9 +96,9 @@ async function checkReinstall() {
   const h = new Date().getHours(); if (h < 8 || h >= 23) return                 // no 3 a.m. pings; the 7-day limit leaves room
   if (Date.now() - store.reinstall.reminded < 4 * 3600e3) return              // repeat every 4 h until done
   const left = s.expiresAt - Date.now()
-  const body = s.expired ? 'La app del iPhone ha caducado. Conéctalo al PC y abre «Reinstalar ATRIO» en el escritorio.'
-    : `La app del iPhone caduca en ${Math.max(1, Math.round(left / 3600e3))} h. Conéctalo al PC y abre «Reinstalar ATRIO» en el escritorio.`
-  const r = await hooks.notify('📱 Reinstala ATRIO', body, 'Recuérdale al usuario que reinstale la app ATRIO del iPhone (la firma gratuita de Apple dura 7 días).')
+  const body = s.expired ? 'La app del iPhone ha caducado. Conéctalo al PC y abre «Reinstalar Atrio» en el escritorio.'
+    : `La app del iPhone caduca en ${Math.max(1, Math.round(left / 3600e3))} h. Conéctalo al PC y abre «Reinstalar Atrio» en el escritorio.`
+  const r = await hooks.notify('📱 Reinstala Atrio', body, 'Recuérdale al usuario que reinstale la app Atrio del iPhone (la firma gratuita de Apple dura 7 días).')
   if (r?.ok !== false) { store.reinstall.reminded = Date.now(); save(); hooks.event('iPhone', 'aviso de reinstalar enviado') }
 }
 const save = () => writeFileSync(FILE, JSON.stringify(store, null, 2))
@@ -161,7 +161,7 @@ const FETCH: Record<string, () => Promise<any>> = {
 
   github: async () => {
     const t = val('github', 'token'); if (!t) throw new Error('Falta el token')
-    const h = { authorization: `Bearer ${t}`, accept: 'application/vnd.github+json', 'user-agent': 'ATRIO-HUB' }
+    const h = { authorization: `Bearer ${t}`, accept: 'application/vnd.github+json', 'user-agent': 'Atrio-HUB' }
     const me = await getJSON('https://api.github.com/user', { headers: h })
     const [notes, prs, events] = await Promise.all([
       getJSON('https://api.github.com/notifications?per_page=20', { headers: h }).catch(() => []),
@@ -229,7 +229,7 @@ const FETCH: Record<string, () => Promise<any>> = {
     const feeds = (val('news', 'feeds') || 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada\nhttps://www.ultimahora.es/feed.rss\nhttps://hnrss.org/frontpage').split(/\s*\n\s*/).filter(f => /^https?:\/\//.test(f)).slice(0, 8)
     const all = (await Promise.all(feeds.map(async f => {
       try {
-        const x = await (await fetch(f, { headers: { 'user-agent': 'Mozilla/5.0 ATRIO-HUB' }, signal: AbortSignal.timeout(10000) })).text()
+        const x = await (await fetch(f, { headers: { 'user-agent': 'Mozilla/5.0 Atrio-HUB' }, signal: AbortSignal.timeout(10000) })).text()
         const src = tag(x.split(/<item|<entry/)[0], 'title').slice(0, 40) || new URL(f).hostname
         return [...x.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].slice(0, 8).map(m => {
           const it = m[0]; const link = tag(it, 'link') || (it.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? '')
@@ -637,7 +637,7 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
 /** Strava sends the browser back here after login. No hub key (it's your browser), but the one-time state must match. */
 export async function handleOAuth(url: URL): Promise<Response | null> {
   if (url.pathname !== '/oauth/strava/callback') return null
-  const page = (msg: string, ok: boolean) => new Response(`<!doctype html><meta charset="utf-8"><title>ATRIO</title><body style="background:#0a0403;color:#ffe6d8;font:17px Segoe UI,system-ui;display:grid;place-items:center;height:90vh;text-align:center"><div><div style="font-size:46px">${ok ? '✓' : '⚠'}</div>${msg}<p style="opacity:.6">Ya puedes cerrar esta pestaña y volver a ATRIO.</p></div>`, { status: ok ? 200 : 400, headers: { 'content-type': 'text/html; charset=utf-8' } })
+  const page = (msg: string, ok: boolean) => new Response(`<!doctype html><meta charset="utf-8"><title>Atrio</title><body style="background:#0a0403;color:#ffe6d8;font:17px Segoe UI,system-ui;display:grid;place-items:center;height:90vh;text-align:center"><div><div style="font-size:46px">${ok ? '✓' : '⚠'}</div>${msg}<p style="opacity:.6">Ya puedes cerrar esta pestaña y volver a Atrio.</p></div>`, { status: ok ? 200 : 400, headers: { 'content-type': 'text/html; charset=utf-8' } })
   const state = url.searchParams.get('state') || ''
   if (!stravaState || state !== stravaState) return page('Este enlace de Strava no es válido o ya se usó.', false)
   stravaState = ''

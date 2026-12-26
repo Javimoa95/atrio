@@ -1,4 +1,4 @@
-// ATRIO · Ocio › Latas: the rules (no files, no network), so they can be tested on their own.
+// Atrio · Ocio › Latas: the rules (no files, no network), so they can be tested on their own.
 //
 //  - A can costs what the user typed. With no price typed it costs that drink's average (of the prices typed),
 //    and with none typed yet, the usual shop price found for it (shown with ≈).

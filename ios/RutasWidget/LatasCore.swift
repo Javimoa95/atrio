@@ -52,8 +52,8 @@ enum LataRegla {
         var w = DateComponents(); w.year = m == 12 ? y + 1 : y; w.month = m == 12 ? 1 : m + 1; w.day = 1; w.hour = 11; w.minute = 0
         var a = DateComponents(); a.year = y + 1; a.month = 1; a.day = 1; a.hour = 12; a.minute = 0
         let k = String(format: "%04d-%02d", y, m)
-        return [Aviso(id: "latas-" + k, title: "Tu \(names[m - 1]) en latas", body: "Mira cuántas fueron, cuánto te costaron y cuál ganó.", link: "origen://hub/ocio/latas/" + k, when: w),
-                Aviso(id: "latas-\(y)", title: "Tu \(y) en latas", body: "El resumen del año ya está listo.", link: "origen://hub/ocio/latas/\(y)", when: a)]
+        return [Aviso(id: "latas-" + k, title: "Tu \(names[m - 1]) en latas", body: "Mira cuántas fueron, cuánto te costaron y cuál ganó.", link: "atrio://hub/ocio/latas/" + k, when: w),
+                Aviso(id: "latas-\(y)", title: "Tu \(y) en latas", body: "El resumen del año ya está listo.", link: "atrio://hub/ocio/latas/\(y)", when: a)]
     }
 }
 
@@ -61,7 +61,7 @@ enum LataRegla {
 enum LataGrupo {
     static func id(bundle: String) -> String {
         let first = bundle.split(separator: ".").first.map(String.init) ?? ""
-        return "group." + (first.hasPrefix("XTL-") ? first + "." : "") + "com.claudevision.app"
+        return "group." + (first.hasPrefix("XTL-") ? first + "." : "") + "com.example.atrio.app"
     }
     private static var file: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: id(bundle: Bundle.main.bundleIdentifier ?? ""))?.appendingPathComponent("latas.json")

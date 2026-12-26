@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATRIO · HUB</title>
+<title>Atrio · HUB</title>
 <style>
   :root {
     --bg: #0a0403; --panel: rgba(26, 10, 6, 0.66);
@@ -977,7 +977,7 @@
   <header>
     <div class="brand">
       <div class="logo"></div>
-      <div><h1>ATRIO<span>//</span>HUB</h1><div class="sub" id="host">sistema</div></div>
+      <div><h1>Atrio<span>//</span>HUB</h1><div class="sub" id="host">sistema</div></div>
     </div>
     <div class="clock"><div class="time" id="time">--:--</div><div class="date" id="date"></div>
       <nav class="pills" id="pills"><span class="pill-hi" id="pillHi"></span>
@@ -1157,7 +1157,7 @@
   </main>
 
   <footer>
-    <span class="ctl"><button class="btn" id="iosChip" title="Cuándo hay que reinstalar la app del iPhone">📱 iPhone</button><button class="btn go" id="pairBtn" title="Muestra un QR para conectar el móvil sin contraseña">📱 Vincular móvil</button><button class="btn" id="reloadBtn" title="Recargar el hub (F5)">↻ Recargar</button><button class="btn" id="winClose" title="Cierra esta ventana; el hub y los servicios siguen funcionando">Cerrar ventana</button><button class="btn stop" id="powerBtn">⏻ Apagar…</button><span>F11 pantalla completa · Esc cierra paneles · se vuelve a abrir con «ATRIO HUB» en el escritorio o el menú Inicio</span></span>
+    <span class="ctl"><button class="btn" id="iosChip" title="Cuándo hay que reinstalar la app del iPhone">📱 iPhone</button><button class="btn go" id="pairBtn" title="Muestra un QR para conectar el móvil sin contraseña">📱 Vincular móvil</button><button class="btn" id="reloadBtn" title="Recargar el hub (F5)">↻ Recargar</button><button class="btn" id="winClose" title="Cierra esta ventana; el hub y los servicios siguen funcionando">Cerrar ventana</button><button class="btn stop" id="powerBtn">⏻ Apagar…</button><span>F11 pantalla completa · Esc cierra paneles · se vuelve a abrir con «Atrio HUB» en el escritorio o el menú Inicio</span></span>
     <span class="tick" id="tick">—</span>
   </footer>
 </div>
@@ -1167,11 +1167,11 @@
 <div class="modal" id="formModal"><div class="box"><h3 id="fmTitle"></h3><div class="fm" id="fmBody"></div><div class="row2" id="fmBtns"></div></div></div>
 <div class="modal" id="powerModal"><div class="box">
   <h3>Apagar</h3>
-  <p>Cerrar la ventana deja todo funcionando de fondo (lo normal). Apagar detiene el hub; se vuelve a encender con «ATRIO HUB» o al reiniciar el PC.</p>
+  <p>Cerrar la ventana deja todo funcionando de fondo (lo normal). Apagar detiene el hub; se vuelve a encender con «Atrio HUB» o al reiniciar el PC.</p>
   <div class="acts">
     <button class="btn" data-power="window">Solo cerrar la ventana — todo sigue funcionando</button>
-    <button class="btn stop" data-power="hub">Apagar el hub — JARVIS, VisionClaude y el túnel siguen encendidos</button>
-    <button class="btn stop" data-power="all">Apagar todo — hub, JARVIS, VisionClaude y túnel</button>
+    <button class="btn stop" data-power="hub">Apagar el hub — JARVIS, Atrio y el túnel siguen encendidos</button>
+    <button class="btn stop" data-power="all">Apagar todo — hub, JARVIS, Atrio y túnel</button>
     <button class="btn ghost" data-power="cancel">Cancelar</button>
   </div>
 </div></div>
@@ -1226,7 +1226,7 @@ function spark(vals, w = 100, h = 26, color = "var(--accent)") {
   return `<polyline points="${vals.map((v, i) => `${(i * step).toFixed(1)},${(h - 2 - (v / max) * (h - 4)).toFixed(1)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
 }
 function toast(title, body, opts = {}) {
-  if (window.origenApp && !document.hasFocus()) window.origenApp.notify(String(title), String(body ?? ""));   // Windows notification when the app is in the background
+  if (window.atrioApp && !document.hasFocus()) window.atrioApp.notify(String(title), String(body ?? ""));   // Windows notification when the app is in the background
   const el = document.createElement("div");
   el.className = "toast" + (opts.kind ? " " + opts.kind : "");
   el.innerHTML = `<div class="tx"><b>${esc(title)}</b>${esc(body)}</div>${opts.undo ? `<button class="btn undo">Deshacer</button>` : ""}`;
@@ -1255,7 +1255,7 @@ function md(text) {
 }
 
 // ── status ────────────────────────────────────────────────────────────
-const SVC_NAMES = { jarvis: ["JARVIS", "asistente · puerto 3000"], visionclaude: ["VisionClaude", "Claude Code + gafas · 18790"], tunnel: ["Túnel", "origen.example.com"] };
+const SVC_NAMES = { jarvis: ["JARVIS", "asistente · puerto 3000"], atrio: ["Atrio", "Claude Code + gafas · 18790"], tunnel: ["Túnel", "atrio.example.com"] };
 const cpuHist = [];
 let last = null, busy = {};
 async function poll() {
@@ -1277,20 +1277,20 @@ async function poll() {
 
   // services
   const vc = s.vc || {};
-  setH("services", ["jarvis", "visionclaude", "tunnel"].map(id => {
+  setH("services", ["jarvis", "atrio", "tunnel"].map(id => {
     const x = s.services[id], [name, sub] = SVC_NAMES[id];
     const state = busy[id] || x.waiting ? "warn" : x.running ? "ok" : x.manualStop ? "" : "bad";
     let extra = "";
-    if (id === "visionclaude" && x.running) {
+    if (id === "atrio" && x.running) {
       const glasses = vc.lastGlassesFrameAt && Date.now() - vc.lastGlassesFrameAt < 600e3;
       extra = `<div class="rows">${row("App iPhone", vc.appClients ? `${vc.appClients} conectada${vc.appClients > 1 ? "s" : ""}` : "sin conectar", vc.appClients ? "ok" : "warn")}
         ${row("Gafas · última foto", ago(vc.lastGlassesFrameAt), glasses ? "ok" : "")}
-        ${s.vc ? row("Voz ElevenLabs", vc.tts ? "activa" : vc.legacy ? "reinicia VisionClaude" : "sin clave", vc.tts ? "ok" : "warn") : row("Canal", "pulsa Enter en la ventana de VisionClaude", "warn")}</div>`;
+        ${s.vc ? row("Voz ElevenLabs", vc.tts ? "activa" : vc.legacy ? "reinicia Atrio" : "sin clave", vc.tts ? "ok" : "warn") : row("Canal", "pulsa Enter en la ventana de Atrio", "warn")}</div>`;
     }
-    if (id === "tunnel" && x.health) extra = `<div class="rows">${row("origen.example.com", x.health.ok ? `${x.health.ms} ms` : (x.health.error || `HTTP ${x.health.status}`), x.health.ok ? "ok" : "bad")}</div>`;
-    const logs = id !== "visionclaude" ? `<button class="btn ghost" data-logs="${id}" title="Ver logs">Logs</button>`
-      : !x.running ? "" : x.windowShown && !x.waiting ? `<button class="btn ghost" data-svc="visionclaude" data-act="hide" title="Ocultar la ventana de VisionClaude (sigue funcionando)">Ocultar</button>`
-      : `<button class="btn ghost" data-svc="visionclaude" data-act="visible" title="Mostrar la ventana de Claude Code de VisionClaude">Ventana</button>`;
+    if (id === "tunnel" && x.health) extra = `<div class="rows">${row("atrio.example.com", x.health.ok ? `${x.health.ms} ms` : (x.health.error || `HTTP ${x.health.status}`), x.health.ok ? "ok" : "bad")}</div>`;
+    const logs = id !== "atrio" ? `<button class="btn ghost" data-logs="${id}" title="Ver logs">Logs</button>`
+      : !x.running ? "" : x.windowShown && !x.waiting ? `<button class="btn ghost" data-svc="atrio" data-act="hide" title="Ocultar la ventana de Atrio (sigue funcionando)">Ocultar</button>`
+      : `<button class="btn ghost" data-svc="atrio" data-act="visible" title="Mostrar la ventana de Claude Code de Atrio">Ventana</button>`;
     const main = x.running ? `<button class="btn stop" data-svc="${id}" data-act="stop">Detener</button><button class="btn" data-svc="${id}" data-act="restart" title="Reiniciar">↻</button>`
                            : `<button class="btn go" data-svc="${id}" data-act="start">Iniciar</button>`;
     return `<div class="svc"><div class="svc-top"><span class="dot ${state}"></span>
@@ -1372,10 +1372,10 @@ async function poll() {
     + (pc.disk ? ring("Disco C:", 100 * (1 - pc.disk.free / pc.disk.total), `${gb(pc.disk.free)} GB libres`) : ""));
   $("cpuline").innerHTML = spark(cpuHist);
 
-  // activity: VisionClaude conversation + hub events
+  // activity: Atrio conversation + hub events
   const act = [...(vc.activity || []).map(a => ({ ts: Date.parse(a.ts), source: a.source, text: a.text })),
                ...(s.events || []).map(e => ({ ts: Date.parse(e.ts), source: e.source, text: e.text, level: e.level }))].sort((a, b) => b.ts - a.ts).slice(0, 24);
-  const LBL = { iphone: "iPhone", rayban: "Gafas", hub: "Hub", claude: "Claude", "claude→hub": "Claude", jarvis: "Jarvis", web: "Web", tunnel: "Túnel", visionclaude: "VisionClaude" };
+  const LBL = { iphone: "iPhone", rayban: "Gafas", hub: "Hub", claude: "Claude", "claude→hub": "Claude", jarvis: "Jarvis", web: "Web", tunnel: "Túnel", atrio: "Atrio" };
   setH("feed", act.length ? act.map(a => {
     const tag = a.level === "bad" ? "bad" : String(a.source).startsWith("claude") ? "claude" : a.source === "jarvis" ? "jarvis" : a.source === "rayban" ? "ok" : "";
     return `<div class="ev"><span class="t">${new Date(a.ts).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}</span><span class="tag ${tag}">${esc(LBL[a.source] || a.source)}</span><span class="x" title="${esc(a.text)}">${esc(a.text)}</span></div>`;
@@ -1406,7 +1406,7 @@ document.addEventListener("click", async e => {
     if (!await askOk(`¿${V[0]} ${SVC_NAMES[id][0]}?`, V[1], V[0], act === "stop")) return;
     busy[id] = true; poll();
     await api(`/api/service/${id}/${act}`, {});
-    setTimeout(() => { busy[id] = false; poll(); }, id === "visionclaude" ? 6000 : 3000);
+    setTimeout(() => { busy[id] = false; poll(); }, id === "atrio" ? 6000 : 3000);
     return;
   }
   const lg = e.target.closest("[data-logs]"); if (lg) { openDrawer("logs", lg.dataset.logs); return; }
@@ -1440,18 +1440,18 @@ async function loadDevices() {
   if (j.error) { setH("devList", `<div class="empty">${esc(j.error)}</div>`); return; }
   const ids = j.devices.map(d => d.id), fresh = pairKnown ? j.devices.filter(d => !pairKnown.includes(d.id)) : [];
   pairKnown = ids;
-  setH("devList", j.devices.map(d => `<div class="dev ${fresh.includes(d) ? "new" : ""}"><span class="dot ok"></span><div class="n">${esc(d.device)}<small>${d.via === "app" ? "app ATRIO del iPhone" : d.via === "QR" ? "vinculado con QR" : "con contraseña"} · ${d.created ? new Date(d.created).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "sesión antigua"}${d.ip ? " · " + esc(d.ip) : ""}</small></div><button class="btn stop" data-rev="${esc(d.id)}">Desvincular</button></div>`).join("") || `<div class="empty">Ningún móvil vinculado</div>`);
+  setH("devList", j.devices.map(d => `<div class="dev ${fresh.includes(d) ? "new" : ""}"><span class="dot ok"></span><div class="n">${esc(d.device)}<small>${d.via === "app" ? "app Atrio del iPhone" : d.via === "QR" ? "vinculado con QR" : "con contraseña"} · ${d.created ? new Date(d.created).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "sesión antigua"}${d.ip ? " · " + esc(d.ip) : ""}</small></div><button class="btn stop" data-rev="${esc(d.id)}">Desvincular</button></div>`).join("") || `<div class="empty">Ningún móvil vinculado</div>`);
   if (fresh.length) {
     const q = $("pairQr"); if (q) { pairExp = 0; q.classList.add("off"); q.querySelector(".over")?.remove(); q.insertAdjacentHTML("beforeend", `<div class="over ok">✓ Vinculado<br><small>${esc(fresh[0].device)}</small></div>`); }
-    toast("Móvil vinculado", `${fresh[0].device} ya puede abrir ATRIO.`);
+    toast("Móvil vinculado", `${fresh[0].device} ya puede abrir Atrio.`);
   }
 }
 async function openPair() {
   formSave = null; pairKnown = null;
   openForm("Vincular móvil", `<div class="pair"><div class="qr" id="pairQr"><div class="empty">Creando código…</div></div>
-    <div class="pinfo"><b>Escanéalo con la cámara del móvil</b><p>Se abre ATRIO en el móvil ya conectado, sin contraseña. El código sirve una sola vez y caduca en <span id="pairLeft">2:00</span>. Luego, en el móvil: Compartir → «Añadir a pantalla de inicio».</p>
+    <div class="pinfo"><b>Escanéalo con la cámara del móvil</b><p>Se abre Atrio en el móvil ya conectado, sin contraseña. El código sirve una sola vez y caduca en <span id="pairLeft">2:00</span>. Luego, en el móvil: Compartir → «Añadir a pantalla de inicio».</p>
     <div class="lf">Dispositivos vinculados</div><div id="devList"><div class="empty">Cargando…</div></div></div></div>`,
-    [{ label: "Desvincular todos", cls: "stop", run: async () => { if (!(await askOk("¿Desvincular todos?", "El iPhone y cualquier navegador dejarán de ver ATRIO al momento y solo verán la pantalla para escanear un QR nuevo.", "Desvincular todos", true))) return; await api("/api/devices/revoke", { all: true }); toast("Dispositivos", "Todo desvinculado. Recargando…"); setTimeout(() => location.reload(), 1200); pairKnown = null; loadDevices(); toast("Dispositivos", "Todos desvinculados."); } },
+    [{ label: "Desvincular todos", cls: "stop", run: async () => { if (!(await askOk("¿Desvincular todos?", "El iPhone y cualquier navegador dejarán de ver Atrio al momento y solo verán la pantalla para escanear un QR nuevo.", "Desvincular todos", true))) return; await api("/api/devices/revoke", { all: true }); toast("Dispositivos", "Todo desvinculado. Recargando…"); setTimeout(() => location.reload(), 1200); pairKnown = null; loadDevices(); toast("Dispositivos", "Todos desvinculados."); } },
      "|", { label: "Nuevo código", run: newPairCode }, { label: "Cerrar", cls: "go", run: closeForm }]);
   $("formModal").querySelector(".box").classList.add("wide");
   await Promise.all([newPairCode(), loadDevices()]);
@@ -1462,9 +1462,9 @@ $("pairBtn").onclick = openPair;
 $("fmBody").addEventListener("click", async e => { const b = e.target.closest("[data-rev]"); if (!b) return; b.disabled = true; await api("/api/devices/revoke", { id: b.dataset.rev }); pairKnown = null; loadDevices(); toast("Dispositivos", "Desvinculado: ya no puede entrar sin volver a vincularse."); });
 
 // ── Dentro de la app de Windows (Electron) ──
-if (window.origenApp) {
+if (window.atrioApp) {
   document.documentElement.classList.add("in-app");
-  window.origenApp.onCommand(cmd => { if (cmd === "pair") openPair(); if (cmd === "reload") location.reload(); });
+  window.atrioApp.onCommand(cmd => { if (cmd === "pair") openPair(); if (cmd === "reload") location.reload(); });
 }
 $("credRefresh").onclick = async () => { await api("/api/credits/refresh", {}); poll(); };
 $("credNotify").onclick = async () => {
@@ -1579,7 +1579,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchMode(t.da
 function updateChatAvailability() {
   const ok = mode === "vc" ? (ws && ws.readyState === 1) : mode === "jarvis" ? !!last?.jarvis : true;
   sendBtn.disabled = !ok || working[mode];
-  if (mode === "vc" && $("vcInfo")) $("vcInfo").textContent = ok ? "Respuestas en texto aquí; las de tus gafas siguen sonando en las gafas." : "VisionClaude no está en marcha: inícialo en Servicios.";
+  if (mode === "vc" && $("vcInfo")) $("vcInfo").textContent = ok ? "Respuestas en texto aquí; las de tus gafas siguen sonando en las gafas." : "Atrio no está en marcha: inícialo en Servicios.";
 }
 function setWorking(m, on, label) {
   working[m] = on;
@@ -1612,7 +1612,7 @@ async function startRecording() {
   mrec.start(); dictating = true; micUi(); input.placeholder = "Grabando… pulsa el micro otra vez (o Ctrl+Espacio) para escribirlo";
 }
 function startDictation() {
-  if (window.origenApp) return startRecording();
+  if (window.atrioApp) return startRecording();
   if (!SR) { toast("Dictado", "Este navegador no permite dictar."); return; }
   if (dictating) return;
   dictating = true;
@@ -1659,7 +1659,7 @@ function fitInput() { if (input.value === lastFit) return; lastFit = input.value
 input.addEventListener("input", fitInput);
 setInterval(fitInput, 200); // also catches dictation and clearing after sending
 
-// VisionClaude channel (WebSocket)
+// Atrio channel (WebSocket)
 let ws, wsRetry = 0, vcTimer;
 function connectVC() {
   $("dot-vc").className = "dot warn";
@@ -1679,7 +1679,7 @@ function sendVC(text) {
   add("vc", { role: "me", text });
   setWorking("vc", true, "Claude está pensando");
   clearTimeout(vcTimer);
-  vcTimer = setTimeout(() => { setWorking("vc", false); add("vc", { role: "sys", text: "Sin respuesta en 3 minutos. Mira si la ventana de VisionClaude está pidiendo un permiso." }); }, 180000);
+  vcTimer = setTimeout(() => { setWorking("vc", false); add("vc", { role: "sys", text: "Sin respuesta en 3 minutos. Mira si la ventana de Atrio está pidiendo un permiso." }); }, 180000);
 }
 
 // JARVIS (SSE through the hub)
@@ -1793,14 +1793,14 @@ function send() {
 }
 
 // ── window / power ────────────────────────────────────────────────────
-$("winClose").onclick = () => window.origenApp ? window.origenApp.hide() : api("/api/window/close", {});
+$("winClose").onclick = () => window.atrioApp ? window.atrioApp.hide() : api("/api/window/close", {});
 $("powerBtn").onclick = () => $("powerModal").classList.add("on");
 $("powerModal").onclick = async e => {
   const b = e.target.closest("[data-power]"); if (!b && e.target !== $("powerModal")) return;
   const act = b?.dataset.power || "cancel";
   $("powerModal").classList.remove("on");
-  if (act === "window") { if (window.origenApp) window.origenApp.hide(); else api("/api/window/close", {}); }
-  else if (act === "hub" || act === "all") { $("tick").textContent = "apagando…"; await api("/api/shutdown", { all: act === "all" }); window.origenApp?.quit(); }
+  if (act === "window") { if (window.atrioApp) window.atrioApp.hide(); else api("/api/window/close", {}); }
+  else if (act === "hub" || act === "all") { $("tick").textContent = "apagando…"; await api("/api/shutdown", { all: act === "all" }); window.atrioApp?.quit(); }
 };
 sendBtn.onclick = send;
 input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
@@ -2309,7 +2309,7 @@ function tilt(el) {
 const googleSteps = (what) => `<div class="pg-empty"><div class="big">${what === "mail" ? "✉️" : "📅"}</div>
   <h3>${what === "mail" ? "Conecta Gmail" : "Conecta tu calendario"}</h3>
   <ol>${what === "mail" ? `<li>Abre «Activar API de Gmail» y pulsa <b>Habilitar</b> (en el mismo proyecto de Google que usa JARVIS).</li>
-  <li>Pulsa «Conectar Google», elige tu cuenta y acepta el permiso de <b>leer</b> Gmail.</li><li>Vuelve aquí: aparecerán tus correos. ATRIO nunca envía ni borra nada.</li>` :
+  <li>Pulsa «Conectar Google», elige tu cuenta y acepta el permiso de <b>leer</b> Gmail.</li><li>Vuelve aquí: aparecerán tus correos. Atrio nunca envía ni borra nada.</li>` :
   `<li>Pulsa «Conectar Google» para Google Calendar.</li><li>iCloud ya va por JARVIS (ICLOUD_USER y contraseña de app en su .env).</li>`}</ol>
   <div class="acts">${what === "mail" ? `<button class="btn" onclick="window.open('https://console.cloud.google.com/apis/library/gmail.googleapis.com','_blank')">Activar API de Gmail ↗</button>` : ""}
   <button class="btn go" onclick="window.open('http://localhost:3000/api/google/login','_blank')">Conectar Google ↗</button></div></div>`;
@@ -2652,9 +2652,9 @@ async function loadReinstall() {
 }
 $("iosChip").onclick = () => {
   const s = $("iosChip")._s || {};
-  openForm("📱 App ATRIO del iPhone", `<p class="idesc">La firma gratuita de Apple dura 7 días. ATRIO te avisa a los 6,5 días (en el móvil y aquí) y vuelve a contar cada vez que reinstalas.</p>
+  openForm("📱 App Atrio del iPhone", `<p class="idesc">La firma gratuita de Apple dura 7 días. Atrio te avisa a los 6,5 días (en el móvil y aquí) y vuelve a contar cada vez que reinstalas.</p>
     <p>Instalada: <b>${s.installedAt ? new Date(s.installedAt).toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—"}</b><br>Aviso: <b>${s.remindAt ? new Date(s.remindAt).toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—"}</b><br>Caduca: <b>${s.expiresAt ? new Date(s.expiresAt).toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—"}</b></p>
-    <p class="muted" style="color:var(--dim)">Para reinstalar: conecta el iPhone por cable y abre «Reinstalar ATRIO» en el escritorio. El contador se reinicia solo.</p>`,
+    <p class="muted" style="color:var(--dim)">Para reinstalar: conecta el iPhone por cable y abre «Reinstalar Atrio» en el escritorio. El contador se reinicia solo.</p>`,
     [{ label: "Ya lo reinstalé", run: async () => { await api("/api/reinstall/done", {}); closeForm(); loadReinstall(); toast("iPhone", "Contador reiniciado: próximo aviso en 6,5 días"); } }, "|", { label: "Cerrar", cls: "go", run: closeForm }]);
 };
 loadReinstall(); setInterval(loadReinstall, 60_000);
@@ -2683,7 +2683,7 @@ const eur = c => (c / 100).toLocaleString("es-ES", { style: "currency", currency
 async function cpApi(path, body) { try { return await (await api("/api/cp" + path, body)).json(); } catch { return { off: "El hub no responde" }; } }
 function cpSetup(msg) {
   return `<div class="card pg-empty"><div class="big">👟</div><h3>${msg ? "No puedo entrar en Mi tienda" : "Conecta tu panel de Mi tienda"}</h3>${msg ? `<p class="muted">${esc(msg)}</p>` : ""}
-    <ol><li>Pulsa «Conectar» y pon el mismo usuario y contraseña que usas en shop.example.com/admin.</li><li>Se guardan solo en este PC; ATRIO abre sesión como el panel (12 h) y la renueva sola.</li><li>Aquí tendrás tickets, votaciones, opiniones, mensajes y suscriptores, y avisos en el móvil de cada ticket nuevo.</li></ol>
+    <ol><li>Pulsa «Conectar» y pon el mismo usuario y contraseña que usas en shop.example.com/admin.</li><li>Se guardan solo en este PC; Atrio abre sesión como el panel (12 h) y la renueva sola.</li><li>Aquí tendrás tickets, votaciones, opiniones, mensajes y suscriptores, y avisos en el móvil de cada ticket nuevo.</li></ol>
     <div class="acts"><button class="btn" onclick="window.open('https://shop.example.com/admin','_blank')">Abrir admin web ↗</button><button class="btn go" onclick="configure('myshop')">${msg ? "Revisar acceso" : "Conectar"}</button></div></div>`;
 }
 async function loadCp(quiet) {
@@ -3005,7 +3005,7 @@ function renderRt() {
   if (rt.sec === "routes") return renderRtRoutes();
   return renderRtHeat();
 }
-const emptyRt = `<div class="card cpbig rtempty"><div class="ic">🏍</div><b>0</b><small>rutas todavía</small><p>Graba tu primera ruta desde la pestaña <b>Rutas</b> de ATRIO en el iPhone: se guarda aquí, en tu PC.</p></div>`;
+const emptyRt = `<div class="card cpbig rtempty"><div class="ic">🏍</div><b>0</b><small>rutas todavía</small><p>Graba tu primera ruta desde la pestaña <b>Rutas</b> de Atrio en el iPhone: se guarda aquí, en tu PC.</p></div>`;
 
 // ── history ──
 function renderRtHist() {
@@ -3130,7 +3130,7 @@ async function renderDrawerInner() {
     const items = [["jarvis", "JARVIS"], ["tunnel", "Túnel Cloudflare"], ["hub", "Hub"]];
     if (!items.some(i => i[0] === dsel)) dsel = "jarvis";
     $("dlist").innerHTML = `<h3>Servicios</h3>` + items.map(([id, n]) => `<div class="ditem ${id === dsel ? "on" : ""}" data-lsel="${id}"><span class="dot"></span><span>${n}</span><span></span></div>`).join("")
-      + `<h3>VisionClaude</h3><div style="padding:0 1.2em;color:var(--dim);font-size:.9em;line-height:1.5">Su registro está en su propia ventana de consola (minimizada en la barra de tareas).</div>`;
+      + `<h3>Atrio</h3><div style="padding:0 1.2em;color:var(--dim);font-size:.9em;line-height:1.5">Su registro está en su propia ventana de consola (minimizada en la barra de tareas).</div>`;
     document.querySelectorAll("[data-lsel]").forEach(el => el.onclick = () => { dsel = el.dataset.lsel; renderDrawer(); });
     const r = await api("/api/logs/" + dsel); const j = await r.json();
     $("ddetail").innerHTML = j.files.map(f => `<div class="sect">${esc(f.name)}</div><pre class="logs">${esc(f.text.split("\n").slice(-300).join("\n")) || "(vacío: el registro empieza la próxima vez que el hub arranque este servicio)"}</pre>`).join("");

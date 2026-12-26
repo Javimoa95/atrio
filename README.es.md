@@ -1,5 +1,6 @@
 <h1 align="center">atrio</h1>
 <p align="center"><b>Tu propio PC, en el bolsillo.</b><br>Cuatro hubs hechos a medida en tu iPhone, servidos por un ordenador que es tuyo.</p>
+<p align="center"><b>Solo para iPhone</b> (no hay Android) · <b>Necesitas un Mac</b> para instalarla</p>
 <p align="center"><a href="README.md">English</a> · Español</p>
 
 <p align="center"><img src="docs/hubs.png" alt="Pantallas de trabajo, pádel y bebidas en tres móviles" width="100%"></p>
@@ -25,7 +26,10 @@ Hábitos, notas, pádel y el registro de latas se guardan en el iPhone y se sinc
 ## Estado
 Un proyecto personal en sus primeras versiones, abierto a quien quiera.
 - Las pantallas están en español. La traducción al inglés es la ayuda que más falta hace.
+- **Solo iPhone.** No hay versión para Android.
+- **Para instalar la app hace falta un Mac** con Xcode. Desde Windows harían falta herramientas de terceros que aquí no se explican.
 - El servidor solo se ha usado en **Windows**.
+- Los pasos de instalación en Mac son nuevos: nadie los ha seguido aún en un Mac. Avisa de lo que falle.
 - Algunos widgets (calendario, Gmail, Spotify, WhatsApp) vienen de un asistente aparte que no está incluido. Sin él aparecen como no conectados.
 - Todos los servicios son opcionales: pones tus propias claves en la app.
 

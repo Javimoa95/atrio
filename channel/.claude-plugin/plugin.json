@@ -1,9 +1,9 @@
 {
-  "name": "visionclaude",
-  "description": "VisionClaude — Let Claude see the world through your eyes. Camera + voice + Meta Ray-Ban glasses bridge for Claude Code via iOS app.",
+  "name": "atrio",
+  "description": "Atrio — Let Claude see the world through your eyes. Camera + voice + Meta Ray-Ban glasses bridge for Claude Code via iOS app.",
   "version": "1.0.0",
   "keywords": [
-    "visionclaude",
+    "atrio",
     "vision",
     "camera",
     "rayban",

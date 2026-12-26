@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 /**
- * ATRIO HUB — always-on control panel for this PC.
+ * Atrio HUB — always-on control panel for this PC.
  *
  * Runs on its own (started at Windows login), serves the hub page on
  * http://localhost:18800 (this PC only) and starts/stops/watches:
  *   - JARVIS (node server.mjs, port 3000)
- *   - VisionClaude (Claude Code session with the visionclaude channel, port 18790)
- *   - the Cloudflare tunnel for origen.example.com
+ *   - Atrio (Claude Code session with the atrio channel, port 18790)
+ *   - the Cloudflare tunnel for atrio.example.com
  * It also monitors websites, reads service credits, and lets the page chat with
  * JARVIS and with Claude Code (claude -p).
  */
@@ -32,19 +32,19 @@ const LOG_DIR = join(DIR, 'logs')
 mkdirSync(LOG_DIR, { recursive: true })
 const HOME = homedir()
 const JARVIS_DIR = join(HOME, 'Documents', 'JARVIS')
-const VC_DIR = join(HOME, 'Documents', 'Codex', 'VisionClaude')
-// VisionClaude runs inside a WSL tmux session so its start-up confirmation can be answered from Termius (SSH) too.
+const VC_DIR = join(import.meta.dir, '..')
+// Atrio runs inside a WSL tmux session so its start-up confirmation can be answered from Termius (SSH) too.
 // Set VC_TMUX=0 to go back to the old console window.
 const VC_TMUX = process.env.VC_TMUX !== '0'
-const VC_TMUX_SESSION = 'visionclaude'
+const VC_TMUX_SESSION = 'atrio'
 const wslPath = (w: string) => '/mnt/' + w[0].toLowerCase() + w.slice(2).replace(/\\/g, '/')
 async function vcTmuxStart(): Promise<boolean> {
-  const inner = `cd '${wslPath(VC_DIR)}' && cmd.exe /c claude --dangerously-load-development-channels server:visionclaude; sleep 3`
+  const inner = `cd '${wslPath(VC_DIR)}' && cmd.exe /c claude --dangerously-load-development-channels server:atrio; sleep 3`
   const sh = `tmux has-session -t ${VC_TMUX_SESSION} 2>/dev/null || tmux new-session -d -s ${VC_TMUX_SESSION} -x 160 -y 45 "${inner}"; tmux set-option -t ${VC_TMUX_SESSION} remain-on-exit off >/dev/null 2>&1; tmux set-option -g window-size latest >/dev/null 2>&1; tmux has-session -t ${VC_TMUX_SESSION} && echo OK`
   const r = await run(['wsl.exe', '-e', 'bash', '-lc', sh], 30000).catch(() => ({ code: 1, out: '', err: '' }))
   return r.out.includes('OK')
 }
-const VC_STATE = join(HOME, '.claude', 'channels', 'visionclaude')
+const VC_STATE = join(HOME, '.claude', 'channels', 'atrio')
 const CLOUDFLARED = 'C:\\Program Files (x86)\\cloudflared\\cloudflared.exe'
 const CLOUDFLARED_CFG = join(HOME, '.cloudflared', 'config.yml')
 const NODE = Bun.which('node') ?? 'C:\\Program Files\\nodejs\\node.exe'
@@ -73,7 +73,7 @@ type Config = {
   sites: Site[]
   links: { name: string; url: string; group: string; note?: string }[]
   weather: { name: string; lat: number; lon: number }
-  autostart: { jarvis: boolean; tunnel: boolean; visionclaude: boolean }
+  autostart: { jarvis: boolean; tunnel: boolean; atrio: boolean }
   claudeCodeDir: string
 }
 const DEFAULT_CONFIG: Config = {
@@ -81,14 +81,14 @@ const DEFAULT_CONFIG: Config = {
     { name: 'example.org', url: 'https://example.org' },
     { name: 'example.com', url: 'https://example.com' },
     { name: 'shop.example.com', url: 'https://shop.example.com' },
-    { name: 'origen.example.com', url: 'https://origen.example.com/health' },
+    { name: 'atrio.example.com', url: 'https://atrio.example.com/health' },
   ],
   links: [
     { name: 'Cloudflare', url: 'https://dash.cloudflare.com', group: 'Paneles' },
     { name: 'Meta Developers', url: 'https://developers.facebook.com/apps', group: 'Paneles' },
   ],
   weather: { name: 'Madrid', lat: 40.4168, lon: -3.7038 },
-  autostart: { jarvis: false, tunnel: false, visionclaude: false },
+  autostart: { jarvis: false, tunnel: false, atrio: false },
   claudeCodeDir: join(HOME, 'Documents'),
 }
 function loadConfig(): Config {
@@ -189,9 +189,9 @@ function event(source: string, text: string, level: HubEvent['level'] = 'info') 
 }
 
 // ── services ────────────────────────────────────────────────────────────────
-type ServiceId = 'jarvis' | 'tunnel' | 'visionclaude'
-const manualStop: Record<ServiceId, boolean> = { jarvis: false, tunnel: false, visionclaude: false }
-const lastStart: Record<ServiceId, number> = { jarvis: 0, tunnel: 0, visionclaude: 0 }
+type ServiceId = 'jarvis' | 'tunnel' | 'atrio'
+const manualStop: Record<ServiceId, boolean> = { jarvis: false, tunnel: false, atrio: false }
+const lastStart: Record<ServiceId, number> = { jarvis: 0, tunnel: 0, atrio: 0 }
 
 async function serviceState(id: ServiceId): Promise<{ running: boolean; pid: number | null; detail: string }> {
   if (id === 'jarvis') {
@@ -199,11 +199,11 @@ async function serviceState(id: ServiceId): Promise<{ running: boolean; pid: num
     return { running: !!pid, pid, detail: pid ? 'puerto 3000' : 'apagado' }
   }
   if (id === 'tunnel') {
-    const p = (await processes()).find(p => p.name === 'cloudflared.exe' && /run\s+visionclaude/i.test(p.cmd))
+    const p = (await processes()).find(p => p.name === 'cloudflared.exe' && /run\s+atrio/i.test(p.cmd))
     return { running: !!p, pid: p?.pid ?? null, detail: p ? 'cloudflared' : 'apagado' }
   }
   const procs = await processes()
-  const p = procs.find(p => p.name === 'claude.exe' && /server:visionclaude/i.test(p.cmd))
+  const p = procs.find(p => p.name === 'claude.exe' && /server:atrio/i.test(p.cmd))
   const port = await listeningPid(18790)
   return { running: !!p, pid: p?.pid ?? null, waiting: !!p && !port, detail: p ? (port ? 'canal en 18790' : 'esperando tu Enter (Termius o «Mostrar ventana»)') : 'apagado' }
 }
@@ -218,7 +218,7 @@ async function startService(id: ServiceId, why = 'manual', visible = false) {
     await psLaunch(`Start-Process -FilePath ${q(NODE)} -ArgumentList '--env-file-if-exists=.env','server.mjs' -WorkingDirectory ${q(JARVIS_DIR)} -WindowStyle Hidden ` +
       `-RedirectStandardOutput ${q(join(LOG_DIR, 'jarvis.out.log'))} -RedirectStandardError ${q(join(LOG_DIR, 'jarvis.err.log'))}`)
   } else if (id === 'tunnel') {
-    await psLaunch(`Start-Process -FilePath ${q(CLOUDFLARED)} -ArgumentList 'tunnel','--config',${q('"' + CLOUDFLARED_CFG + '"')},'run','visionclaude' -WindowStyle Hidden ` +
+    await psLaunch(`Start-Process -FilePath ${q(CLOUDFLARED)} -ArgumentList 'tunnel','--config',${q('"' + CLOUDFLARED_CFG + '"')},'run','atrio' -WindowStyle Hidden ` +
       `-RedirectStandardOutput ${q(join(LOG_DIR, 'tunnel.out.log'))} -RedirectStandardError ${q(join(LOG_DIR, 'tunnel.log'))}`)
   } else if (VC_TMUX && await vcTmuxStart()) {
     // in tmux: press Enter from Termius (or "Mostrar ventana" in the HUD, which opens the tmux session here)
@@ -228,7 +228,7 @@ async function startService(id: ServiceId, why = 'manual', visible = false) {
     // Claude Code asks you to confirm the development channel at every start, so its window opens
     // (a classic console, so the hub can hide it): press Enter, and the hub hides it once the channel is up.
     vcWindow = { pid: null, shown: false }
-    await psLaunch(`Start-Process -FilePath conhost.exe -ArgumentList 'cmd.exe','/c',${q('"' + join(DIR, 'start-visionclaude.cmd') + '"')} -WorkingDirectory ${q(VC_DIR)} -WindowStyle Normal`)
+    await psLaunch(`Start-Process -FilePath conhost.exe -ArgumentList 'cmd.exe','/c',${q('"' + join(DIR, 'start-atrio.cmd') + '"')} -WorkingDirectory ${q(VC_DIR)} -WindowStyle Normal`)
   }
   event(id, `iniciado (${why})`)
   return { ok: true }
@@ -251,7 +251,7 @@ async function stopService(id: ServiceId) {
   return { ok: true }
 }
 
-// VisionClaude's console window: hidden automatically once its channel runs, unless you asked to see it
+// Atrio's console window: hidden automatically once its channel runs, unless you asked to see it
 let vcWindow: { pid: number | null; shown: boolean } = { pid: null, shown: false }
 async function vcConsole(pid: number, action: 'hide' | 'show') {
   const r = await run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', join(DIR, 'console-window.ps1'), '-ProcessId', String(pid), '-Action', action], 15000)
@@ -271,20 +271,20 @@ async function vcNeedsEnter(st: { running: boolean; pid: number | null; waiting?
   if (!vcWaitSince) vcWaitSince = Date.now()
   if (vcAsked === st.pid || Date.now() - vcWaitSince < 20_000) return
   vcAsked = st.pid
-  event('visionclaude', 'esperando tu Enter: aviso enviado al móvil')
-  jarvisNotify('VisionClaude espera tu Enter', 'Abre Termius → «VisionClaude» y pulsa Enter para cargar el canal de las gafas.', '').catch(() => {})
+  event('atrio', 'esperando tu Enter: aviso enviado al móvil')
+  jarvisNotify('Atrio espera tu Enter', 'Abre Termius → «Atrio» y pulsa Enter para cargar el canal de las gafas.', '').catch(() => {})
 }
-async function autoHideVisionClaude(st: { running: boolean; pid: number | null; waiting?: boolean }) {
+async function autoHideAtrio(st: { running: boolean; pid: number | null; waiting?: boolean }) {
   if (VC_TMUX && await vcInTmux()) return
   if (!st.running || !st.pid || st.waiting || vcWindow.shown || vcWindow.pid === st.pid) return
   vcWindow.pid = st.pid
   const r = await vcConsole(st.pid, 'hide')
-  event('visionclaude', r === 'ok' ? 'canal en marcha: ventana ocultada' : `no se pudo ocultar la ventana (${r})`)
+  event('atrio', r === 'ok' ? 'canal en marcha: ventana ocultada' : `no se pudo ocultar la ventana (${r})`)
 }
 
 // Watchdog: keeps auto-start services running, unless you stopped them by hand.
 async function watchdog() {
-  for (const id of ['jarvis', 'tunnel', 'visionclaude'] as ServiceId[]) {
+  for (const id of ['jarvis', 'tunnel', 'atrio'] as ServiceId[]) {
     if (!config.autostart[id] || manualStop[id]) continue
     if (Date.now() - lastStart[id] < 120_000) continue // give it time; no restart loops
     try {
@@ -321,7 +321,7 @@ function tlsInfo(host: string): Promise<{ expires?: string; issuer?: string }> {
 async function checkSite(s: Site) {
   const info: SiteInfo = sites[s.name] ?? { name: s.name, url: s.url, checks: [] }
   info.url = s.url
-  const p = await probe(s.url, 10000, { headers: { 'user-agent': 'OrigenHub/1.0 (monitor)' } })
+  const p = await probe(s.url, 10000, { headers: { 'user-agent': 'AtrioHub/1.0 (monitor)' } })
   const check: Check = { ts: Date.now(), ok: p.ok, status: p.status, ms: p.ms, error: p.error, location: p.res?.headers.get('location') ?? undefined, ...(p.viaEdge ? { note: 'Funciona, pero tu operador bloquea su IP de Cloudflare (¿LaLiga?): desde fuera de casa se ve bien' } : {}) }
   if (p.res) {
     const h: Record<string, string> = {}
@@ -484,8 +484,8 @@ async function fastStatus() {
 }
 function freshStatusSoon() { procCache.at = 0; netCache.at = 0; setTimeout(() => refreshStatus().catch(() => {}), 1500) }
 async function status() {
-  const [jarvisSt, tunnelSt, vcSt] = await Promise.all((['jarvis', 'tunnel', 'visionclaude'] as ServiceId[]).map(serviceState))
-  autoHideVisionClaude(vcSt).catch(() => {})
+  const [jarvisSt, tunnelSt, vcSt] = await Promise.all((['jarvis', 'tunnel', 'atrio'] as ServiceId[]).map(serviceState))
+  autoHideAtrio(vcSt).catch(() => {})
   vcNeedsEnter(vcSt).catch(() => {})
   const [jarvis, vc, tunnel, weather, cred] = await Promise.all([
     (async () => {
@@ -500,7 +500,7 @@ async function status() {
       return h.ok && h.res ? { legacy: true, ...(await h.res.json().catch(() => ({}))) } : null
     })(),
     cached('tunnel', 20_000, async () => {
-      const p = await probe((process.env.ATRIO_URL || 'https://origen.example.com') + '/health', 6000)
+      const p = await probe((process.env.Atrio_URL || 'https://atrio.example.com') + '/health', 6000)
       try { await p.res?.arrayBuffer() } catch {}
       return { ok: p.ok, ms: p.ms, status: p.status, error: p.error }
     }),
@@ -522,7 +522,7 @@ async function status() {
     services: {
       jarvis: { ...jarvisSt, autostart: config.autostart.jarvis, manualStop: manualStop.jarvis },
       tunnel: { ...tunnelSt, autostart: config.autostart.tunnel, manualStop: manualStop.tunnel, health: tunnel },
-      visionclaude: { ...vcSt, autostart: config.autostart.visionclaude, manualStop: manualStop.visionclaude, windowShown: vcWindow.shown || vcWindow.pid !== vcSt.pid },
+      atrio: { ...vcSt, autostart: config.autostart.atrio, manualStop: manualStop.atrio, windowShown: vcWindow.shown || vcWindow.pid !== vcSt.pid },
     },
     jarvis, vc, weather, credits: cred, claude: usageForPage(),
     sites: config.sites.map(s => siteSummary(sites[s.name] ?? { name: s.name, url: s.url, checks: [] })),
@@ -629,7 +629,7 @@ async function probeClaudeUsage() {
 setInterval(() => { if (Date.now() - claudeUsage.at > 25 * 60_000) probeClaudeUsage() }, 5 * 60_000)
 setTimeout(() => { if (Date.now() - claudeUsage.at > 10 * 60_000) probeClaudeUsage() }, 20_000)
 
-// context of the glasses session (VisionClaude): last usage in its newest transcript
+// context of the glasses session (Atrio): last usage in its newest transcript
 const VC_PROJECT = join(homedir(), '.claude', 'projects', join(DIR, '..').replace(/[^a-zA-Z0-9]/g, '-'))
 function vcContext() {
   try {
@@ -721,12 +721,12 @@ Bun.serve({
     }
     const oauth = await integ.handleOAuth(url); if (oauth) return oauth
     const live = rides.handlePublic(url); if (live) return live
-    // hub screens for the iPhone app (Sistemas…): plain UI, no data or keys inside; reached via VisionClaude /app/ui/<name>
+    // hub screens for the iPhone app (Sistemas…): plain UI, no data or keys inside; reached via Atrio /app/ui/<name>
     const um = url.pathname.match(/^\/ui\/(sistemas|trabajo|banca|ocio)$/)
     if (um) { const f = Bun.file(join(DIR, 'ui', um[1] + '.html')); if (await f.exists()) return new Response(f, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }) }
     // bundled map library (Leaflet 1.9.4, BSD-2) for the Rutas tab
     const vm = url.pathname.match(/^\/vendor\/leaflet\/((?:images\/)?[\w.-]+\.(?:css|js|png))$/)
-    if (vm) { const f = Bun.file(join(DIR, 'vendor', 'leaflet', vm[1])); if (await f.exists()) return new Response(f, { headers: { 'cache-control': 'max-age=86400' } }) }   // public live map, reached through VisionClaude's /live/<id>
+    if (vm) { const f = Bun.file(join(DIR, 'vendor', 'leaflet', vm[1])); if (await f.exists()) return new Response(f, { headers: { 'cache-control': 'max-age=86400' } }) }   // public live map, reached through Atrio's /live/<id>
     if (!url.pathname.startsWith('/api/')) return new Response('404', { status: 404 })
     // API: only the hub page (which knows the key) may call it — blocks other websites
     if (req.headers.get('x-hub-key') !== KEY) return Response.json({ error: 'forbidden' }, { status: 403 })
@@ -800,7 +800,7 @@ Bun.serve({
     }
     if (p === '/api/credits/refresh' && req.method === 'POST') { delete cache.credits; return Response.json({ ok: true }) }
 
-    const svc = p.match(/^\/api\/service\/(jarvis|tunnel|visionclaude)\/(start|stop|restart|autostart)$/)
+    const svc = p.match(/^\/api\/service\/(jarvis|tunnel|atrio)\/(start|stop|restart|autostart)$/)
     if (svc && req.method === 'POST') {
       const id = svc[1] as ServiceId
       if (svc[2] === 'start') return Response.json(await startService(id))
@@ -809,15 +809,15 @@ Bun.serve({
       config.autostart[id] = !!body.value; saveConfig(); return Response.json({ ok: true })
     }
     if (p === '/api/start-all' && req.method === 'POST') {
-      for (const id of ['tunnel', 'jarvis', 'visionclaude'] as ServiceId[]) await startService(id)
+      for (const id of ['tunnel', 'jarvis', 'atrio'] as ServiceId[]) await startService(id)
       return Response.json({ ok: true })
     }
-    if ((p === '/api/service/visionclaude/visible' || p === '/api/service/visionclaude/hide') && req.method === 'POST') {
-      const st = await serviceState('visionclaude')
-      if (!st.pid) return Response.json({ error: 'VisionClaude no está en marcha' }, { status: 409 })
+    if ((p === '/api/service/atrio/visible' || p === '/api/service/atrio/hide') && req.method === 'POST') {
+      const st = await serviceState('atrio')
+      if (!st.pid) return Response.json({ error: 'Atrio no está en marcha' }, { status: 409 })
       const show = p.endsWith('visible')
       if (VC_TMUX && await vcInTmux()) {
-        // open the tmux session in a console on this PC (closing that console leaves VisionClaude running)
+        // open the tmux session in a console on this PC (closing that console leaves Atrio running)
         if (show) await psLaunch(`Start-Process -FilePath conhost.exe -ArgumentList 'wsl.exe','-e','tmux','attach','-t','${VC_TMUX_SESSION}' -WindowStyle Normal`)
         else await run(['wsl.exe', '-e', 'tmux', 'detach-client', '-s', VC_TMUX_SESSION], 10000)
         return Response.json({ ok: true })
@@ -881,7 +881,7 @@ Bun.serve({
     }
     if (p === '/api/shutdown' && req.method === 'POST') {
       event('hub', body.all ? 'apagando todo' : 'apagando el hub')
-      if (body.all) for (const id of ['visionclaude', 'jarvis', 'tunnel'] as ServiceId[]) await stopService(id)
+      if (body.all) for (const id of ['atrio', 'jarvis', 'tunnel'] as ServiceId[]) await stopService(id)
       writeFileSync(join(DIR, '.stop'), '1') // tells run-hub.cmd not to restart the hub
       setTimeout(async () => {
         await ps(`Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*${CHROME_PROFILE.replace(/'/g, "''")}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`)
@@ -919,14 +919,14 @@ Bun.serve({
   },
 })
 
-hubLog(`ATRIO HUB en http://localhost:${PORT}`)
+hubLog(`Atrio HUB en http://localhost:${PORT}`)
 event('hub', 'hub iniciado')
 checkAllSites().catch(e => hubLog(`sites: ${e}`))
 setInterval(() => { config = { ...config, ...loadConfig() }; checkAllSites().catch(e => hubLog(`sites: ${e}`)) }, 60_000)
 setTimeout(() => { watchdog(); setInterval(watchdog, 30_000) }, 3000)
 
 function openWindow() {
-  const appExe = join(VC_DIR, 'app', 'dist', 'ATRIO-win32-x64', 'ATRIO.exe')   // the Windows app, if built
+  const appExe = join(VC_DIR, 'app', 'dist', 'Atrio-win32-x64', 'Atrio.exe')   // the Windows app, if built
   if (existsSync(appExe)) { Bun.spawn([appExe], { stdout: 'ignore', stderr: 'ignore' }); return }
   if (!CHROME) return
   Bun.spawn([CHROME, `--user-data-dir=${CHROME_PROFILE}`, '--no-first-run', '--no-default-browser-check', `--app=http://localhost:${PORT}/`, '--start-fullscreen'], { stdout: 'ignore', stderr: 'ignore' })

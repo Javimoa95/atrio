@@ -1,4 +1,4 @@
-// Runs inside the ATRIO pages on the iPhone. Habits, notes, pádel and Latas are answered from the phone itself, with the
+// Runs inside the Atrio pages on the iPhone. Habits, notes, pádel and Latas are answered from the phone itself, with the
 // same rules the PC uses, so they work with the PC off. The app keeps the data and the changes still to send (PhoneStore.swift).
 // Built into the pages by phone/build.mjs. In a browser, or in an older app without "store", it does nothing.
 import { type Life, dayKey, lifeHabit, lifeHistory, lifeName, lifeStep, lifeView } from '../life-core'
@@ -8,7 +8,7 @@ import { type Db, change, view, widget } from '../latas-core'
 
 type Op = { id: string; at: number; path: string; body: any }
 type Set1 = 'life' | 'notes' | 'padel' | 'latas'
-const W = window as any, R = W.webkit?.messageHandlers?.origenR, on = !!R && (W.ATRIO?.caps || []).includes('store')
+const W = window as any, R = W.webkit?.messageHandlers?.atrioR, on = !!R && (W.Atrio?.caps || []).includes('store')
 const say = (m: any) => Promise.resolve(R.postMessage({ type: 'store', ...m })).catch(() => null)
 const json = (x: any, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'content-type': 'application/json' } })
 const hex = (n: number) => [...crypto.getRandomValues(new Uint8Array(n / 2))].map(x => x.toString(16).padStart(2, '0')).join('')

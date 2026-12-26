@@ -1,6 +1,6 @@
-// ATRIO · Rutas: car and motorbike rides recorded by the iPhone app, kept on this PC.
-// API contract: RUTAS-API.md. The iPhone reaches /api/rides* and /api/live* through VisionClaude's /app/* proxy;
-// the public live map (/live/<id>) is served through VisionClaude too, with no key: the 32-hex id is the secret.
+// Atrio · Rutas: car and motorbike rides recorded by the iPhone app, kept on this PC.
+// API contract: RUTAS-API.md. The iPhone reaches /api/rides* and /api/live* through Atrio's /app/* proxy;
+// the public live map (/live/<id>) is served through Atrio too, with no key: the 32-hex id is the secret.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, unlinkSync } from 'fs'
 import { join } from 'path'
 import { randomBytes } from 'crypto'
@@ -218,7 +218,7 @@ function routeList() {
 }
 function gpx(s: Summary) {
   const pts = loadPoints(s.id), x = (v: string) => v.replace(/[<&>"]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;', '"': '&quot;' } as any)[c])
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="ATRIO" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(s.name)}</name><time>${new Date(s.start).toISOString()}</time></metadata>\n<trk><name>${x(s.name)}</name><type>${s.mode === 'car' ? 'driving' : 'motorcycling'}</type><trkseg>\n` +
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Atrio" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(s.name)}</name><time>${new Date(s.start).toISOString()}</time></metadata>\n<trk><name>${x(s.name)}</name><type>${s.mode === 'car' ? 'driving' : 'motorcycling'}</type><trkseg>\n` +
     pts.map(p => `<trkpt lat="${p[1]}" lon="${p[2]}"><ele>${p[3]}</ele><time>${new Date(p[0]).toISOString()}</time></trkpt>`).join('\n') + `\n</trkseg></trk>\n</gpx>\n`
 }
 
@@ -236,7 +236,7 @@ async function jarvis(path: string, body?: any) {
   const r = await fetch('http://127.0.0.1:3000' + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20_000) })
   return r.json()
 }
-const PUBLIC = () => (process.env.VC_PUBLIC_URL || 'https://origen.example.com').replace(/\/+$/, '')
+const PUBLIC = () => (process.env.VC_PUBLIC_URL || 'https://atrio.example.com').replace(/\/+$/, '')
 async function liveStart(body: any) {
   const id = randomBytes(16).toString('hex'), mode = body.mode === 'car' ? 'car' : 'moto', now = Date.now()
   const to = (Array.isArray(body.to) ? body.to : []).map(String).filter((j: string) => /^[\w.:-]+@[\w.]+$/.test(j)).slice(0, 15)
@@ -326,7 +326,7 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
   } catch (e: any) { return J({ error: e.message || String(e) }, 400) }
 }
 
-// ── public live page (no key: reached only through VisionClaude's /live/<id>) ──
+// ── public live page (no key: reached only through Atrio's /live/<id>) ──
 export function handlePublic(url: URL): Response | null {
   const m = url.pathname.match(/^\/live\/([a-f0-9]{32})(\/data)?$/)
   if (!m) return null
@@ -341,7 +341,7 @@ export function handlePublic(url: URL): Response | null {
 }
 
 const LIVE_HTML = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><title>En ruta · ATRIO</title><meta name="theme-color" content="#0a0403">
+<meta name="robots" content="noindex"><title>En ruta · Atrio</title><meta name="theme-color" content="#0a0403">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>

@@ -1,4 +1,4 @@
-// ATRIO on the iPhone keeps its own habits, notes, pádel and Latas, and works with this PC off. Here is the other half:
+// Atrio on the iPhone keeps its own habits, notes, pádel and Latas, and works with this PC off. Here is the other half:
 //
 //   POST /api/local/sync  { sets: { life: { hash, ops: [{ id, at, path, body }] }, notes: …, padel: …, latas: … } }
 //     → { sets: { life: { done: [ids], bad: [{ id, error }], hash, state? } } }

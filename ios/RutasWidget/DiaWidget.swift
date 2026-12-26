@@ -15,14 +15,14 @@ private extension Color {
         self.init(red: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255)
     }
 }
-private func hub(_ pagina: String) -> URL { URL(string: "origen://hub/trabajo/" + pagina)! }
+private func hub(_ pagina: String) -> URL { URL(string: "atrio://hub/trabajo/" + pagina)! }
 
 // MARK: Data
 
 struct DiaEntrada: TimelineEntry { let date: Date; let datos: DiaDatos }
 
 enum DiaFuente {
-    /// Madrid, the same point the ATRIO hub uses.
+    /// Madrid, the same point the Atrio hub uses.
     private static let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=39.57&longitude=2.65&hourly=temperature_2m,precipitation_probability,weather_code,is_day&timezone=Europe%2FMadrid&timeformat=unixtime&forecast_days=3")!
     private static let clave = "diaHoras", claveFecha = "diaHorasFecha"
 
@@ -182,7 +182,7 @@ private struct Filas: View {
 
     var body: some View {
         if !datos.permisoCalendario {
-            Aviso(icono: "calendar.badge.exclamationmark", texto: "Abre Trabajo › Calendario en ATRIO y da permiso para ver tu agenda")
+            Aviso(icono: "calendar.badge.exclamationmark", texto: "Abre Trabajo › Calendario en Atrio y da permiso para ver tu agenda")
         } else if filas.isEmpty {
             Aviso(icono: "checkmark.circle", texto: "Nada más por hoy")
         } else {
@@ -308,7 +308,7 @@ struct DiaVista: View {
 
 struct DiaWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "OrigenDia", provider: DiaProveedor()) { e in
+        StaticConfiguration(kind: "AtrioDia", provider: DiaProveedor()) { e in
             DiaVista(e: e)
                 .foregroundStyle(.white)
                 .containerBackground(for: .widget) {

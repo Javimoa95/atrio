@@ -1,5 +1,5 @@
-// ATRIO · Sistemas hub API: network, PC screen peek, lock, speed test, and the PC file browser.
-// Reached from the phone only through VisionClaude's token-checked /app/* allowlist (channel/server.ts).
+// Atrio · Sistemas hub API: network, PC screen peek, lock, speed test, and the PC file browser.
+// Reached from the phone only through Atrio's token-checked /app/* allowlist (channel/server.ts).
 //
 // File browser safety:
 //  - only the user folders below (Escritorio, Documentos, Descargas, Imágenes, Vídeos, Música) are reachable;
@@ -124,7 +124,7 @@ export function findFfmpeg() {
 const FFMPEG = findFfmpeg()
 // ffmpeg's gdigrab: a normal screen recorder (a PowerShell grab gets flagged by Defender, rightly)
 async function screenshot(): Promise<Uint8Array> {
-  const f = join(tmpdir(), `origen-screen-${Date.now()}.jpg`)
+  const f = join(tmpdir(), `atrio-screen-${Date.now()}.jpg`)
   const r = await run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-f', 'gdigrab', '-i', 'desktop', '-frames:v', '1', '-vf', "scale='min(1800,iw)':-2", '-q:v', '5', '-y', f], 15000).catch((e: any) => ({ code: 1, out: '', err: e.message }))
   try { const b = new Uint8Array(await readFile(f)); unlink(f).catch(() => {}); return b }
   catch { throw new Error('No pude capturar la pantalla' + (r.err ? ': ' + r.err.split('\n')[0] : '')) }

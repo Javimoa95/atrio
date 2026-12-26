@@ -1,4 +1,4 @@
-# Shows or hides the console window of a process (used for VisionClaude's Claude Code window).
+# Shows or hides the console window of a process (used for Atrio's Claude Code window).
 param([Parameter(Mandatory = $true)][int]$ProcessId, [ValidateSet('hide', 'show')][string]$Action = 'hide')
 Add-Type -TypeDefinition @"
 using System;

@@ -1,12 +1,12 @@
-// ATRIO · Banca hub: accounts & spending, subscriptions radar, orders & packages, documents vault, money coach.
+// Atrio · Banca hub: accounts & spending, subscriptions radar, orders & packages, documents vault, money coach.
 //
 // Safety (read-only by design):
 //  - banks are read through Enable Banking (a regulated PSD2 account-information provider). The user signs up,
-//    makes the app key and links each bank themselves, on the bank's own login page. ATRIO can only READ
+//    makes the app key and links each bank themselves, on the bank's own login page. Atrio can only READ
 //    balances and movements: there is no code here that moves money, pays, trades or changes anything at a bank;
 //  - the Enable Banking private key stays in hub/data/banca/ on this PC and is never sent to a page;
 //  - the coach only talks about budgets and saving. It never gives investment advice;
-//  - documents stay in Documents\ATRIO Bóveda on this PC; deleting sends them to the Recycle Bin.
+//  - documents stay in Documents\Atrio Bóveda on this PC; deleting sends them to the Recycle Bin.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, renameSync, unlinkSync, appendFileSync } from 'node:fs'
 import { join, extname, basename } from 'node:path'
 import { homedir } from 'node:os'
@@ -14,7 +14,7 @@ import { createSign, randomBytes, createHash } from 'node:crypto'
 import * as mailx from './mailx'
 
 let DIR = '', CLAUDE = 'claude', event: (src: string, txt: string, lvl?: string) => void = () => {}
-const VAULT = join(homedir(), 'Documents', 'ATRIO Bóveda')
+const VAULT = join(homedir(), 'Documents', 'Atrio Bóveda')
 const VAULT_FOLDERS = ['Identidad', 'Banco', 'Facturas', 'Nóminas', 'Seguros', 'Vehículos', 'Casa', 'Salud', 'Estudios y trabajo', 'Garantías', 'Otros']
 const API = 'https://api.enablebanking.com'
 const rj = (f: string, d: any) => { try { return JSON.parse(readFileSync(join(DIR, f), 'utf8')) } catch { return d } }
@@ -324,7 +324,7 @@ function coachContext() {
     presupuestos: Object.fromEntries(Object.entries(plan.budgets || {}).map(([k, v]) => [CATS[k]?.[0] || k, v])), objetivos: plan.goals || [],
   }
 }
-const COACH_RULES = `Eres el coach de dinero de ATRIO Banca. Hablas con el usuario, en español de España, cercano y directo.
+const COACH_RULES = `Eres el coach de dinero de Atrio Banca. Hablas con el usuario, en español de España, cercano y directo.
 Tu trabajo: presupuestos, controlar gastos, detectar fugas (suscripciones, comer fuera, compras impulsivas), fondo de emergencia, planes de ahorro con cifras y fechas, objetivos (un viaje, una moto…), y hábitos.
 Usa SIEMPRE sus números reales (te los paso en JSON). Tienes los nombres: suscripciones detectadas, gasto por comercio (comercios), cada cargo de la categoría Suscripciones por comercio y mes, y el desglose de Otros. Nombra los comercios concretos; nunca digas que no tienes la lista si está en los datos. Da cifras concretas: cuánto, cada cuándo y en qué fecha llegaría.
 Límites estrictos: NO das asesoramiento de inversión. No recomiendes ni compares acciones, ETF, fondos, criptomonedas, planes de pensiones ni productos financieros concretos, ni digas cuánto invertir ni dónde. Si te lo pide, di en una frase que eso no lo puedes aconsejar y que lo consulte con un asesor financiero autorizado, y vuelve al ahorro y al presupuesto. No le pidas contraseñas ni datos bancarios. No puedes mover dinero ni hacer pagos.
@@ -357,13 +357,13 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
     // setup & linking
     if (p === '/api/bank/status' && !post) {
       const c = cfg(), st = syncState()
-      return J({ app: c.app || '', hasPem: !!keyPem(), pemPath: KEYFILE(), redirect: c.redirect || (process.env.ATRIO_URL || 'https://origen.example.com') + '/banco-listo', ready: !!(c.app && keyPem()),
+      return J({ app: c.app || '', hasPem: !!keyPem(), pemPath: KEYFILE(), redirect: c.redirect || (process.env.Atrio_URL || 'https://atrio.example.com') + '/banco-listo', ready: !!(c.app && keyPem()),
         banks: sessions().map(s => ({ id: s.id, aspsp: s.aspsp, country: s.country, logo: s.logo, accounts: s.accounts.length, validUntil: s.validUntil, expired: +new Date(s.validUntil) < Date.now() })),
         syncAt: st.at || null, syncing: !!syncing, errors: st.errors || [] })
     }
     if (p === '/api/bank/setup' && post) {
       const app = String(body.app || '').trim(); if (!/^[0-9a-f-]{20,60}$/i.test(app)) return E('El ID de la aplicación no parece válido (es un código como 1a2b3c4d-…)')
-      const redirect = String(body.redirect || '').trim() || cfg().redirect || (process.env.ATRIO_URL || 'https://origen.example.com') + '/banco-listo'
+      const redirect = String(body.redirect || '').trim() || cfg().redirect || (process.env.Atrio_URL || 'https://atrio.example.com') + '/banco-listo'
       if (!/^https:\/\/[^\s]+$/.test(redirect)) return E('La dirección de vuelta debe empezar por https://')
       wj('cfg.json', { ...cfg(), app, redirect }); jwtCache = { v: '', exp: 0 }
       if (!keyPem()) return J({ ok: true, warn: 'Falta el archivo de la clave privada: guárdalo como ' + KEYFILE() })
@@ -373,7 +373,7 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
     if (p === '/api/bank/link' && post) {
       const list = await aspsps(), a = list.find((x: any) => x.name === body.aspsp && x.country === body.country); if (!a) return E('Banco no encontrado')
       const state = randomBytes(16).toString('hex'); pending[state] = { aspsp: a.name, country: a.country, at: Date.now() }
-      const days = Math.min(180, a.days || 90), redirect = cfg().redirect || (process.env.ATRIO_URL || 'https://origen.example.com') + '/banco-listo'
+      const days = Math.min(180, a.days || 90), redirect = cfg().redirect || (process.env.Atrio_URL || 'https://atrio.example.com') + '/banco-listo'
       const j = await eb('POST', '/auth', { access: { valid_until: new Date(Date.now() + days * 864e5).toISOString() }, aspsp: { name: a.name, country: a.country }, state, redirect_url: redirect, psu_type: 'personal', language: 'es' })
       return J({ url: j.url, prefix: redirect })
     }

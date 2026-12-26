@@ -1,13 +1,13 @@
-// ATRIO · Ocio hub: Películas (Jellyfin on this PC), Música (Spotify), Pádel, Estudio de edición.
+// Atrio · Ocio hub: Películas (Jellyfin on this PC), Música (Spotify), Pádel, Estudio de edición.
 //
 //  - Películas plays the user's OWN files from Videos\Películas and Videos\Series through Jellyfin (localhost:8096).
-//    The Jellyfin key stays here; video goes phone ⇄ VisionClaude /app/jf/… ⇄ hub ⇄ Jellyfin (HLS), and the
+//    The Jellyfin key stays here; video goes phone ⇄ Atrio /app/jf/… ⇄ hub ⇄ Jellyfin (HLS), and the
 //    hub strips the key from every playlist it passes on.
 //  - Música reuses the Spotify sign-in JARVIS already has (reads its token file, never changes it).
 //  - Pádel is read-only: clubs from OpenStreetMap, weather from Open-Meteo, the user's own match log.
 //    Booking is always done by the user in Playtomic or the club's site.
 //  - Estudio: clips the user sends from the phone → silence cut (ffmpeg) + subtitles (OpenAI transcription
-//    with the user's own key from JARVIS) → a finished MP4 in Videos\ATRIO Estudio.
+//    with the user's own key from JARVIS) → a finished MP4 in Videos\Atrio Estudio.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, renameSync, unlinkSync } from 'node:fs'
 import { join, extname, basename } from 'node:path'
 import { homedir } from 'node:os'
@@ -17,7 +17,7 @@ import { HOME, OVERPASS, clubsFrom, clubsQuery, clubsView, padelSave, weatherFro
 
 let DIR = '', event: (src: string, txt: string, lvl?: string) => void = () => {}
 const JARVIS = join(homedir(), 'Documents', 'JARVIS')
-const STUDIO = join(homedir(), 'Videos', 'ATRIO Estudio')
+const STUDIO = join(homedir(), 'Videos', 'Atrio Estudio')
 const rj = (f: string, d: any) => { try { return JSON.parse(readFileSync(join(DIR, f), 'utf8')) } catch { return d } }
 const wj = (f: string, v: any) => writeFileSync(join(DIR, f), JSON.stringify(v))
 const J = (x: any, s = 200) => Response.json(x, { status: s })
@@ -69,7 +69,7 @@ async function cached(k: string, ttl: number, fn: () => Promise<any>) { const c 
 const JF = 'http://127.0.0.1:8096'
 type JfCfg = { k?: string; user?: string; userName?: string }
 const jfc = (): JfCfg => rj('jellyfin.json', {})
-const jfAuth = () => `MediaBrowser Client="ATRIO", Device="ATRIO hub", DeviceId="origen-hub", Version="1.0", Token="${jfc().k || ''}"`
+const jfAuth = () => `MediaBrowser Client="Atrio", Device="Atrio hub", DeviceId="atrio-hub", Version="1.0", Token="${jfc().k || ''}"`
 async function jf(path: string, init: any = {}) {
   const r = await fetch(JF + path, { ...init, headers: { authorization: jfAuth(), 'content-type': 'application/json', ...(init.headers || {}) }, signal: AbortSignal.timeout(init.timeout || 20000) })
   if (!r.ok) throw new Error(r.status === 401 ? 'La clave de Jellyfin no es válida' : `Jellyfin (${r.status})`)
@@ -105,7 +105,7 @@ function rungsFor(it: any): Rung[] {
   const wide = Math.max(v.Height || 0, Math.round((v.Width || 0) * 9 / 16))   // a 1920x800 film counts as 1080
   return RUNGS.filter(r => r.v < rate * .95 && r.h <= wide * 1.1)
 }
-const rungDevice = (id: string) => 'origen-phone-' + id
+const rungDevice = (id: string) => 'atrio-phone-' + id
 async function ladder(id: string, q: URLSearchParams, rungs: Rung[], at: number): Promise<string> {
   const ps = q.get('PlaySessionId')!
   const parts = await Promise.all(rungs.map(async r => {
@@ -123,7 +123,7 @@ const conv = new Map<string, { dev: string; at: number; n: number }>()   // Jell
 const stopConv = (ps: string, dev: string) => { conv.delete(ps); jf(`/Videos/ActiveEncodings?deviceId=${dev}&playSessionId=${ps}`, { method: 'DELETE' }).catch(() => {}) }
 function newFilm(ps: string) { for (const [k, c] of conv) if (k.slice(0, -1) !== ps && Date.now() - c.at > 15_000) stopConv(k, c.dev) }
 function pieceAsked(ps: string, dev: string) {
-  if (!dev.startsWith('origen-phone-') || !/^[a-z0-9]{7,21}$/i.test(ps)) return
+  if (!dev.startsWith('atrio-phone-') || !/^[a-z0-9]{7,21}$/i.test(ps)) return
   const now = Date.now(), c = conv.get(ps) || { dev, at: 0, n: 0 }; c.n = now - c.at < 60_000 ? c.n + 1 : 1; c.at = now; conv.set(ps, c)
   if (c.n >= 3) for (const [k, o] of conv) if (k !== ps && k.slice(0, -1) === ps.slice(0, -1) && now - o.at > 4_000) stopConv(k, o.dev)
 }
@@ -136,7 +136,7 @@ function rewritePlaylist(txt: string, vt: string) {
 // ── Pádel ────────────────────────────────────────────────────────────────────
 async function overpass(q: string) {
   for (const h of OVERPASS) {
-    try { const r = await fetch(h, { method: 'POST', body: new URLSearchParams({ data: q }), headers: { 'user-agent': 'ATRIO-hub/1.0 (uso personal)' }, signal: AbortSignal.timeout(35000) }); if (!r.ok) continue; const t = await r.text(); if (t.startsWith('{')) return JSON.parse(t) } catch {}
+    try { const r = await fetch(h, { method: 'POST', body: new URLSearchParams({ data: q }), headers: { 'user-agent': 'Atrio-hub/1.0 (uso personal)' }, signal: AbortSignal.timeout(35000) }); if (!r.ok) continue; const t = await r.text(); if (t.startsWith('{')) return JSON.parse(t) } catch {}
   }
   throw new Error('OpenStreetMap no responde ahora mismo')
 }
@@ -228,7 +228,7 @@ async function runJobs() {
           final = existsSync(subbed) ? subbed : cut
         }
         const base = basename(j.name, extname(j.name)).replace(/[\\/:*?"<>|]/g, '').slice(0, 80) || 'clip'
-        let out = join(STUDIO, 'Listos', `${base} · ATRIO.mp4`); for (let i = 2; existsSync(out); i++) out = join(STUDIO, 'Listos', `${base} · ATRIO (${i}).mp4`)
+        let out = join(STUDIO, 'Listos', `${base} · Atrio.mp4`); for (let i = 2; existsSync(out); i++) out = join(STUDIO, 'Listos', `${base} · Atrio (${i}).mp4`)
         renameSync(final, out); j.out = out; set('listo', 100)
         event('ocio', `vídeo editado: ${basename(out)}`)
         try { for (const f of readdirSync(work)) unlinkSync(join(work, f)) } catch {}
@@ -295,7 +295,7 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
       const t = (qs.get('track') || '').slice(0, 200), ar = (qs.get('artist') || '').split(',')[0].trim().slice(0, 120), al = (qs.get('album') || '').slice(0, 200), d = Math.round(+(qs.get('dur') || 0))
       if (!t || !ar) return J({ found: false })
       const key = `ly:${ar}|${t}`.toLowerCase(); if (lyr.has(key)) return J(lyr.get(key))
-      const H = { 'user-agent': 'ATRIO-hub/1.0 (personal music player)' }
+      const H = { 'user-agent': 'Atrio-hub/1.0 (personal music player)' }
       let r: any = null
       try { const u = new URLSearchParams({ track_name: t, artist_name: ar, ...(al ? { album_name: al } : {}), ...(d ? { duration: String(d) } : {}) }); const x = await fetch('https://lrclib.net/api/get?' + u, { headers: H, signal: AbortSignal.timeout(10000) }); if (x.ok) r = await x.json() } catch {}
       if (!r || (!r.syncedLyrics && !r.plainLyrics)) { try { const x = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ track_name: t.replace(/\s*[\(\[-].*$/, ''), artist_name: ar }), { headers: H, signal: AbortSignal.timeout(10000) }); if (x.ok) { const L: any[] = await x.json(); r = L.find(z => z.syncedLyrics && (!d || Math.abs((z.duration || 0) - d) < 6)) || L.find(z => z.syncedLyrics) || L.find(z => z.plainLyrics) || null } } catch {} }
@@ -423,7 +423,7 @@ export async function handle(req: Request, url: URL, body: any): Promise<Respons
           subStream = s || null
           if (s &&(s.IsTextSubtitleStream === false || /pgs|dvd|dvb|vobsub/i.test(s.Codec || ''))) { q.set('SubtitleMethod', 'Encode'); q.set('VideoCodec', 'h264'); q.set('MaxStreamingBitrate', '10000000'); q.set('MaxHeight', '1080'); q.set('MaxWidth', '1920'); q.set('VideoBitrate', '8000000'); q.set('AudioBitrate', '192000') }   // explicit, or Jellyfin falls back to ~234p
         } catch {}
-        for (const [k, v] of Object.entries({ MediaSourceId: m[1], DeviceId: 'origen-phone', VideoCodec: 'h264,hevc', AudioCodec: 'aac,mp3,ac3,eac3', MaxStreamingBitrate: '12000000', TranscodingMaxAudioChannels: '2', SegmentContainer: 'mp4', MinSegments: '1', BreakOnNonKeyFrames: 'true', h264Profile: 'high,main,baseline', RequireAvc: 'false', PlaySessionId: q.get('PlaySessionId') || randomBytes(8).toString('hex') })) if (!q.has(k)) q.set(k, v)
+        for (const [k, v] of Object.entries({ MediaSourceId: m[1], DeviceId: 'atrio-phone', VideoCodec: 'h264,hevc', AudioCodec: 'aac,mp3,ac3,eac3', MaxStreamingBitrate: '12000000', TranscodingMaxAudioChannels: '2', SegmentContainer: 'mp4', MinSegments: '1', BreakOnNonKeyFrames: 'true', h264Profile: 'high,main,baseline', RequireAvc: 'false', PlaySessionId: q.get('PlaySessionId') || randomBytes(8).toString('hex') })) if (!q.has(k)) q.set(k, v)
       }
       q.set('api_key', jfc().k || '')
       const at = Math.min(864e2, Math.max(0, Number(qs.get('at')) || 0))

@@ -1,7 +1,7 @@
-# Rutas: API shared by the ATRIO iPhone app and the PC hub
+# Rutas: API shared by the Atrio iPhone app and the PC hub
 
-The iPhone app calls these through VisionClaude's `/app/*` proxy with its own key, the same way as `/app/status`.
-For example, `GET https://origen.example.com/app/rides` goes to the hub's `GET /api/rides`.
+The iPhone app calls these through Atrio's `/app/*` proxy with its own key, the same way as `/app/status`.
+For example, `GET https://atrio.example.com/app/rides` goes to the hub's `GET /api/rides`.
 All bodies are JSON. Times are Unix **milliseconds**. Distances are metres, speeds m/s and durations seconds.
 
 ## Ride upload (when a ride ends)
@@ -56,7 +56,7 @@ All bodies are JSON. Times are Unix **milliseconds**. Distances are metres, spee
   - `last` is the people picked last time, for preselecting.
 - `POST /live/start` `{ mode, to: [jid...] }`
   → `{ id, url, sent: [{ jid, name, ok, error? }], whatsapp }`
-  - `url` is the public link, `https://origen.example.com/live/<id>`.
+  - `url` is the public link, `https://atrio.example.com/live/<id>`.
   - Since 2026-12-22 the hub never sends WhatsApp messages: `to` is ignored and `sent` is always `[]`. The phone shares `url` itself (WhatsApp's chat picker via `whatsapp://send?text=`, or the iOS share sheet), so nothing goes out from the user's account through JARVIS.
   - `to` may be empty: the link is just created, to share by hand.
 - `POST /live/<id>/point` `{ points: [[t,lat,lon,speed]...], dist, dur }`

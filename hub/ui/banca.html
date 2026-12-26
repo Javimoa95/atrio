@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es">
-<head><meta name="origen-v" content="202612261032">
+<head><meta name="atrio-v" content="202612261032">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04201b">
-<title>Banca · ATRIO</title>
+<title>Banca · Atrio</title>
 <style>
 :root {
   --txt: #fff; --dim: rgba(255,255,255,.68); --faint: rgba(255,255,255,.42); --hair: rgba(255,255,255,.14);
@@ -391,22 +391,22 @@ details.del summary::after { content: "›"; margin-left: auto; font-size: 18px;
 <div id="scrim"></div>
 <div id="sheet" class="glass"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="login"><div class="card glass" style="width:100%;max-width:380px"><div class="ch"><h2>Clave de ATRIO</h2></div>
-  <p style="color:var(--dim);margin:0 0 12px;font-size:14px">Abre esta pantalla desde la app ATRIO. En un navegador, pega la clave del canal.</p>
+<div id="login"><div class="card glass" style="width:100%;max-width:380px"><div class="ch"><h2>Clave de Atrio</h2></div>
+  <p style="color:var(--dim);margin:0 0 12px;font-size:14px">Abre esta pantalla desde la app Atrio. En un navegador, pega la clave del canal.</p>
   <input id="tokIn" type="password" style="width:100%;height:48px;border-radius:14px;border:0;outline:0;padding:0 14px;background:rgba(0,0,0,.25);margin-bottom:12px">
   <button class="btn acc big" id="tokGo">Entrar</button></div></div>
-<button id="home" class="glass" aria-label="Volver a ATRIO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>ATRIO</button>
+<button id="home" class="glass" aria-label="Volver a Atrio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Atrio</button>
 <section id="push"><div class="pn"><button class="back" id="pBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="pBackT">Atrás</span></button><b id="pTitle"></b><button id="pAct"></button></div><div class="pb" id="pBody"></div><div id="pFoot"></div></section>
 <script>
 "use strict";
 const HUB = "banca", TITLE = "Banca";
-// ═══ bridge to the native ATRIO app (falls back to the browser) ═══════════════
-const NATIVE = window.webkit?.messageHandlers?.origen;
+// ═══ bridge to the native Atrio app (falls back to the browser) ═══════════════
+const NATIVE = window.webkit?.messageHandlers?.atrio;
 const native = (m) => { try { NATIVE?.postMessage(m); return !!NATIVE; } catch { return false; } };
-const ask = async (m) => { const h = window.webkit?.messageHandlers?.origenR; if (!h) throw new Error("Necesita la app ATRIO"); return await h.postMessage(m); };
+const ask = async (m) => { const h = window.webkit?.messageHandlers?.atrioR; if (!h) throw new Error("Necesita la app Atrio"); return await h.postMessage(m); };
 const haptic = (k = "light") => native({ type: "haptic", style: k });
 const openUrl = (u) => { if (!native({ type: "open", url: u })) window.open(u, "_blank"); };
-let TOKEN = window.ATRIO?.token || localStorage.getItem("origen-token") || "";
+let TOKEN = window.Atrio?.token || localStorage.getItem("atrio-token") || "";
 const BASE = "/app";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -414,10 +414,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // ═══ COPIA SIN CONEXIÓN ═══════════════════════════════════════════════════════
 // Every good answer to a screen's own GET is kept (in the app if it has the "snap" capability, else until the page closes).
 // When the PC can't be reached the last copy is served instead and a bar under the title says so. Nothing is written offline.
-const SNAP = { off: !!window.ATRIO?.saved, at: {}, page: window.ATRIO?.saved?.at || 0 };
+const SNAP = { off: !!window.Atrio?.saved, at: {}, page: window.Atrio?.saved?.at || 0 };
 {
   const KEEP = /^\/(bank\/(status|overview|tx|subs|orders|plan)|vault\/list)(\?|$)/, PRE = ["/bank/status", "/bank/subs", "/bank/orders", "/bank/plan", "/vault/list"], NOTE = {}, DOWN = "El hub del PC no responde";
-  const net = window.fetch.bind(window), R = window.webkit?.messageHandlers?.origenR, disk = !!R && (window.ATRIO?.caps || []).includes("snap"), mem = new Map();
+  const net = window.fetch.bind(window), R = window.webkit?.messageHandlers?.atrioR, disk = !!R && (window.Atrio?.caps || []).includes("snap"), mem = new Map();
   const tell = (m) => disk ? Promise.resolve(R.postMessage({ type: "snap", ...m })).catch(() => null) : Promise.resolve(null);
   const sorry = (post) => new Response(JSON.stringify({ error: post ? "Sin conexión con tu PC: no se ha guardado" : "Sin conexión con tu PC" }), { status: 503, headers: { "content-type": "application/json" } });
   const here = () => { try { return page; } catch { return ""; } };
@@ -437,7 +437,7 @@ const SNAP = { off: !!window.ATRIO?.saved, at: {}, page: window.ATRIO?.saved?.at
   async function ping() { if (document.visibilityState !== "visible" || navigator.onLine === false) return false;
     try { const r = await net(BASE + "/reinstall", { headers: { authorization: "Bearer " + TOKEN }, cache: "no-store", signal: AbortSignal.timeout(7000) }); if (await isDown(r)) return false; setOff(false); return true; } catch {
       // the app reaches the PC and this page doesn't: open the PC's own page instead of the one kept on the phone
-      if ((window.ATRIO?.caps || []).includes("store")) { const r = await Promise.resolve(R.postMessage({ type: "store", op: "sync" })).catch(() => null); if (r?.ok && ++back === 2) native({ type: "fresh" }); }
+      if ((window.Atrio?.caps || []).includes("store")) { const r = await Promise.resolve(R.postMessage({ type: "store", op: "sync" })).catch(() => null); if (r?.ok && ++back === 2) native({ type: "fresh" }); }
       return false; } }
   async function keep(key, r) {
     const body = await r.clone().text().catch(() => ""), ct = r.headers.get("content-type") || ""; if (!body || body.length > 3e6) return;
@@ -487,10 +487,10 @@ async function api(path, body, params) {
   return j;
 }
 function showLogin() { $("login").classList.add("on"); }
-$("tokGo").onclick = () => { TOKEN = $("tokIn").value.trim(); localStorage.setItem("origen-token", TOKEN); $("login").classList.remove("on"); refresh(); };
+$("tokGo").onclick = () => { TOKEN = $("tokIn").value.trim(); localStorage.setItem("atrio-token", TOKEN); $("login").classList.remove("on"); refresh(); };
 
 // On the iPhone the real island area is drawn natively (above the clock and battery); Live Activities carry long jobs.
-const ISL = () => (window.ATRIO?.caps || []).includes("island");
+const ISL = () => (window.Atrio?.caps || []).includes("island");
 const live = (o) => ISL() && native({ type: "live", ...o });
 let toastT;
 // toast(text, kind?, {sub, progress 0..1, hold ms}) — kind "err", "busy" (or text ending in "…"), else done
@@ -646,11 +646,11 @@ function askText(title, value, okLabel, ph = "") {
   const r = document.documentElement, probe = document.createElement("div");
   probe.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top);visibility:hidden"; document.body.appendChild(probe);
   const envTop = probe.offsetHeight; probe.remove();
-  const ins = window.ATRIO?.insets;
+  const ins = window.Atrio?.insets;
   if (ins) { r.style.setProperty("--st", ins.top + "px"); r.style.setProperty("--sb", ins.bottom + "px"); }
-  else if (window.ATRIO?.native && !envTop) { const h = Math.max(screen.height, screen.width); r.style.setProperty("--st", (h >= 874 ? 62 : h >= 852 ? 59 : h >= 812 ? 47 : 20) + "px"); r.style.setProperty("--sb", (h >= 812 ? 34 : 0) + "px"); }
+  else if (window.Atrio?.native && !envTop) { const h = Math.max(screen.height, screen.width); r.style.setProperty("--st", (h >= 874 ? 62 : h >= 852 ? 59 : h >= 812 ? 47 : 20) + "px"); r.style.setProperty("--sb", (h >= 812 ? 34 : 0) + "px"); }
 })();
-if ((window.ATRIO?.v || 0) >= 2) { $("home").classList.add("on"); $("home").onclick = () => native({ type: "close" }); }
+if ((window.Atrio?.v || 0) >= 2) { $("home").classList.add("on"); $("home").onclick = () => native({ type: "close" }); }
 if (window.visualViewport) {   // keep the reply box right above the keyboard
   const fit = () => { const vv = visualViewport, kb = innerHeight - vv.height > 80, P = $("push");
     P.style.top = kb ? vv.offsetTop + "px" : ""; P.style.height = kb ? vv.height + "px" : "";
@@ -732,7 +732,7 @@ $("pBody").addEventListener("scroll", () => $("push").querySelector(".pn").class
 // ═══ Banca ═══════════════════════════════════════════════════════════════════
 const PAGES = ["cuentas", "subs", "pedidos", "docs", "coach"];
 let page = "cuentas";
-const hasCap = (c) => (window.ATRIO?.caps || []).includes(c);
+const hasCap = (c) => (window.Atrio?.caps || []).includes(c);
 Object.assign(IC, {
   refresh: S('<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>', 2.2), bank: S('<path d="M3 9.5L12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/>'),
   link: S('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>'),
@@ -776,7 +776,7 @@ async function loadCuentas(quiet) {
 function setupCard(st) {
   const done1 = !!st.app, done2 = st.hasPem;
   return `<div class="card glass"><div class="ch"><h2>Conecta tus bancos</h2><span class="pill acc">solo lectura</span></div>
-    <p style="margin:0 0 14px;color:var(--dim);font-size:14.5px;line-height:1.45">ATRIO lee saldos y movimientos de ING, Revolut y tu banco a través de <b style="color:var(--txt)">Enable Banking</b>, un servicio europeo regulado (PSD2). Nunca puede mover dinero. Es gratis para uso personal.</p>
+    <p style="margin:0 0 14px;color:var(--dim);font-size:14.5px;line-height:1.45">Atrio lee saldos y movimientos de ING, Revolut y tu banco a través de <b style="color:var(--txt)">Enable Banking</b>, un servicio europeo regulado (PSD2). Nunca puede mover dinero. Es gratis para uso personal.</p>
     <ol class="steps-l">
       <li class="${done1 ? "ok" : ""}"><b>Crea tu cuenta</b> en Enable Banking y registra una aplicación en modo <b>Production</b>.<br><button class="btn line" style="margin-top:8px" data-u="https://enablebanking.com/cp/applications">${IC.open}Abrir Enable Banking</button></li>
       <li class="${done1 ? "ok" : ""}"><b>Dirección de vuelta</b> (Redirect URL) que debes poner en la aplicación:<div class="code"><span style="flex:1">${esc(st.redirect)}</span><button data-copy="${esc(st.redirect)}">Copiar</button></div></li>
@@ -880,10 +880,10 @@ async function finishLink(url) {
 function bankSheet(b) {
   if (!b) return;
   sheet(`<h3>${esc(b.aspsp)}</h3><div class="sub">${b.accounts} ${b.accounts === 1 ? "cuenta" : "cuentas"} · ${b.expired ? "el permiso ha caducado" : "permiso de lectura hasta el " + new Date(b.validUntil).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}</div>
-    <button class="opt" data-a="renew">${IC.refresh}Renovar permiso</button><button class="opt red" data-a="del">${IC.trash}Desconectar de ATRIO</button>`, (s) => s.onclick = async (e) => {
+    <button class="opt" data-a="renew">${IC.refresh}Renovar permiso</button><button class="opt red" data-a="del">${IC.trash}Desconectar de Atrio</button>`, (s) => s.onclick = async (e) => {
     const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return; closeSheet();
     if (a === "renew") { linkBank(); return; }
-    if (!await confirmSheet(`¿Desconectar ${b.aspsp}?`, "ATRIO dejará de leer esta cuenta y borrará sus movimientos de tu PC. Tu banco no cambia.", "Desconectar", true)) return;
+    if (!await confirmSheet(`¿Desconectar ${b.aspsp}?`, "Atrio dejará de leer esta cuenta y borrará sus movimientos de tu PC. Tu banco no cambia.", "Desconectar", true)) return;
     try { await api("/bank/unlink", { id: b.id }); toast("Banco desconectado"); loadCuentas(); } catch (x) { toast(x.message, "err"); }
   });
 }
@@ -1034,7 +1034,7 @@ function docSheet(folder, name) {
 function pickFolder(title) { return new Promise((res) => sheet(`<h3>${esc(title)}</h3><div class="sub"></div><div class="fgrid">${dv.d.folders.map((f) => `<div class="fold glass" data-pf="${esc(f.name)}"><i>${FEMO[f.name] || "📁"}</i><b>${esc(f.name)}</b></div>`).join("")}</div>`, (s) => s.onclick = (e) => { const b = e.target.closest("[data-pf]"); if (b) { closeSheet(); res(b.dataset.pf); } })); }
 function renderFolder() { const fo = push.folder; if (!fo || !$("foBox")) return; const L = dv.d.files.filter((f) => f.folder === fo); $("foBox").innerHTML = L.map(docRow).join("") || emptyBox("file", "Carpeta vacía"); }
 $("dBody").addEventListener("click", (e) => {
-  const fo = e.target.closest("[data-fo]"); if (fo) { openPush(fo.dataset.fo, "Documentos", `<div class="lt" style="margin-top:0"><div><h1>${FEMO[fo.dataset.fo] || "📁"} ${esc(fo.dataset.fo)}</h1><p>En tu PC · Documentos › ATRIO Bóveda</p></div></div><div class="card glass" id="foBox"></div>`); push.folder = fo.dataset.fo; $("pAct").textContent = "Añadir"; $("pAct").classList.add("on"); $("pAct").onclick = () => addDoc(push.folder); renderFolder(); return; }
+  const fo = e.target.closest("[data-fo]"); if (fo) { openPush(fo.dataset.fo, "Documentos", `<div class="lt" style="margin-top:0"><div><h1>${FEMO[fo.dataset.fo] || "📁"} ${esc(fo.dataset.fo)}</h1><p>En tu PC · Documentos › Atrio Bóveda</p></div></div><div class="card glass" id="foBox"></div>`); push.folder = fo.dataset.fo; $("pAct").textContent = "Añadir"; $("pAct").classList.add("on"); $("pAct").onclick = () => addDoc(push.folder); renderFolder(); return; }
   const d = e.target.closest("[data-n]"); if (d) openDoc(d.dataset.f, d.dataset.n);
 });
 onHoldDoc($("dBody")); onHoldDoc($("pBody"));
@@ -1139,7 +1139,7 @@ async function sendCoach(q) {
 // ═══ boot ═════════════════════════════════════════════════════════════════════
 const LOADERS = { cuentas: () => loadCuentas(), subs: () => loadSubs(), pedidos: () => loadPedidos(), docs: () => loadDocs(), coach: () => loadCoach() };
 function refresh() { ({ cuentas: () => loadCuentas(true), subs: () => loadSubs(true), pedidos: () => loadPedidos(true), docs: () => loadDocs(true), coach: () => loadCoach(true) })[page]?.(); }
-window.origenOpen = (p) => go({ suscripciones: "subs", documentos: "docs", cuentas: "cuentas", gastos: "cuentas" }[p] || p);
+window.atrioOpen = (p) => go({ suscripciones: "subs", documentos: "docs", cuentas: "cuentas", gastos: "cuentas" }[p] || p);
 const startPage = ((p) => ({ suscripciones: "subs", documentos: "docs", gastos: "cuentas" }[p] || p))(new URLSearchParams(location.search).get("p") || location.hash.slice(1) || localStorage.getItem(HUB + "-page") || "cuentas");
 if (!TOKEN) showLogin();
 go(PAGES.includes(startPage) ? startPage : "cuentas", true);

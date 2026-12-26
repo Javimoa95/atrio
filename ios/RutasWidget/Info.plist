@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleDisplayName</key><string>ATRIO</string>
+	<key>CFBundleDisplayName</key><string>Atrio</string>
 	<key>NSCalendarsFullAccessUsageDescription</key><string>El widget Mi día muestra tu agenda y tu horario de trabajo.</string>
 	<key>NSRemindersFullAccessUsageDescription</key><string>El widget Mi día muestra tus recordatorios de hoy.</string>
 	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
