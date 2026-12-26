@@ -48,7 +48,7 @@ In Xcode:
 If Xcode says your account cannot use a capability (HealthKit, for example), remove it under *Signing & Capabilities*.
 
 ## 4. Link the app to your computer
-The screens are in Spanish. On the first screen tap **Introducir dirección y token a mano** (type address and token by hand), enter your computer's address (for example `192.168.1.20`) and the Channel Token, then **Guardar y entrar**.
+The screens are in Spanish. On the first screen tap **Introducir dirección y token a mano** (type address and token by hand), enter your computer's address (it looks like `192.168.x.x`) and the Channel Token, then **Guardar y entrar**.
 
 The phone and the computer must be on the same Wi-Fi. To use it away from home, put both on a private network such as [Tailscale](https://tailscale.com). Never open port 18800 to the internet.
 
