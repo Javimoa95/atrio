@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIO · HUB</title>
+<style>
+  :root {
+    --bg: #03060c;
+    --panel: rgba(9, 19, 34, 0.62);
+    --line: rgba(84, 196, 255, 0.16);
+    --line-strong: rgba(84, 196, 255, 0.42);
+    --accent: #3fd6ff;
+    --accent-2: #7b8cff;
+    --ok: #39f5a0;
+    --warn: #ffc24a;
+    --bad: #ff5573;
+    --text: #d4ecff;
+    --dim: #6d88a6;
+    --faint: #3a516b;
+    --display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--display); overflow: hidden; }
+  body { font-size: clamp(12px, 0.78vw, 17px); }
+
+  /* background: grid + glows + slow scan line */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60vw 40vw at 12% -10%, rgba(63, 214, 255, 0.10), transparent 60%),
+      radial-gradient(50vw 40vw at 100% 110%, rgba(123, 140, 255, 0.10), transparent 60%),
+      linear-gradient(rgba(84,196,255,0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(84,196,255,0.045) 1px, transparent 1px) 0 0 / 44px 44px; }
+  .bg::after { content: ""; position: absolute; left: 0; right: 0; height: 22vh; top: -22vh;
+    background: linear-gradient(180deg, transparent, rgba(63,214,255,0.035), transparent);
+    animation: scan 9s linear infinite; }
+  @keyframes scan { to { top: 100vh; } }
+
+  .shell { position: relative; z-index: 1; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; gap: 1.1em; padding: 1.3em 1.6em 0.9em; }
+
+  /* header */
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 0.9em; }
+  .logo { width: 2.6em; height: 2.6em; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; position: relative; }
+  .logo::before { content: ""; width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: breathe 3.2s ease-in-out infinite; }
+  .logo::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(63,214,255,0.25); animation: spin 24s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 50% { opacity: 0.45; box-shadow: 0 0 4px var(--accent); } }
+  .brand h1 { font-size: 1.5em; font-weight: 600; letter-spacing: 0.32em; }
+  .brand h1 span { color: var(--accent); }
+  .brand .sub { color: var(--dim); font-size: 0.82em; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.2em; }
+
+  .clock { text-align: center; }
+  .clock .time { font-family: var(--display); font-weight: 300; font-size: 5.4em; line-height: 0.95; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 28px rgba(63,214,255,0.35); }
+  .clock .time .sec { font-size: 0.42em; color: var(--accent); margin-left: 0.15em; vertical-align: 0.95em; }
+  .clock .date { color: var(--dim); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.95em; margin-top: 0.35em; }
+
+  .weather { justify-self: end; display: flex; gap: 1.4em; align-items: center; }
+  .wnow { text-align: right; }
+  .wnow .t { font-size: 2.6em; font-weight: 300; line-height: 1; }
+  .wnow .t small { font-size: 0.45em; color: var(--dim); }
+  .wnow .d { color: var(--dim); font-size: 0.9em; margin-top: 0.25em; letter-spacing: 0.05em; }
+  .wglyph { font-size: 2.6em; color: var(--accent); text-shadow: 0 0 18px rgba(63,214,255,0.5); line-height: 1; }
+  .wdays { display: flex; gap: 0.9em; border-left: 1px solid var(--line); padding-left: 1.2em; }
+  .wday { text-align: center; font-size: 0.85em; color: var(--dim); min-width: 3.2em; }
+  .wday b { display: block; color: var(--text); font-weight: 400; font-size: 1.25em; margin: 0.15em 0; }
+  .wday .r { color: var(--accent); font-family: var(--mono); font-size: 0.85em; }
+
+  /* layout */
+  main { display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: 1.1em; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 1.1em; min-height: 0; }
+
+  .panel { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 1em 1.1em;
+    backdrop-filter: blur(10px); min-height: 0; display: flex; flex-direction: column; }
+  .panel::before, .panel::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--accent); border-style: solid; opacity: 0.7; }
+  .panel::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .panel::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+  .ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8em; }
+  .ph h2 { font-size: 0.82em; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
+  .ph .meta { font-family: var(--mono); font-size: 0.78em; color: var(--dim); }
+  .grow { flex: 1; }
+
+  .dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--faint); flex: none; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  .dot.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+  .dot.bad { background: var(--bad); box-shadow: 0 0 10px var(--bad); animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+
+  .rows { display: flex; flex-direction: column; }
+  .row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.7em; align-items: center; padding: 0.42em 0; border-bottom: 1px solid rgba(84,196,255,0.07); }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: var(--dim); letter-spacing: 0.04em; }
+  .row .v { font-family: var(--mono); font-size: 0.92em; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16em; }
+  .v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+
+  .hero { display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.6em; }
+  .hero .big { font-size: 1.55em; font-weight: 400; letter-spacing: 0.06em; }
+  .hero .small { color: var(--dim); font-family: var(--mono); font-size: 0.85em; }
+
+  .bar { height: 4px; background: rgba(84,196,255,0.1); border-radius: 2px; overflow: hidden; margin-top: 0.25em; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0; transition: width 0.8s; }
+
+  /* sites */
+  .site { display: grid; grid-template-columns: auto 1fr auto auto; gap: 0.7em; align-items: center; padding: 0.5em 0; border-bottom: 1px solid rgba(84,196,255,0.07); }
+  .site:last-child { border-bottom: 0; }
+  .site .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site .n small { display: block; color: var(--dim); font-family: var(--mono); font-size: 0.74em; margin-top: 0.1em; overflow: hidden; text-overflow: ellipsis; }
+  .site .ms { font-family: var(--mono); font-size: 0.86em; color: var(--dim); min-width: 4.2em; text-align: right; }
+  .spark { width: 5.5em; height: 1.6em; }
+
+  /* system rings */
+  .rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; margin-bottom: 0.4em; }
+  .ring { text-align: center; }
+  .ring svg { width: 100%; max-width: 6.4em; aspect-ratio: 1; }
+  .ring .lbl { color: var(--dim); font-size: 0.78em; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.2em; }
+  .ring text { font-family: var(--mono); fill: var(--text); }
+  .cpuline { width: 100%; height: 2.6em; margin-top: 0.2em; }
+
+  /* activity */
+  .feed { overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: 0.5em; mask-image: linear-gradient(180deg, #000 75%, transparent); }
+  .ev { display: grid; grid-template-columns: 3.6em auto 1fr; gap: 0.6em; align-items: baseline; font-size: 0.92em; }
+  .ev .t { font-family: var(--mono); color: var(--faint); font-size: 0.85em; }
+  .tag { font-family: var(--mono); font-size: 0.72em; padding: 0.08em 0.5em; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+  .tag.claude { color: var(--accent-2); border-color: rgba(123,140,255,0.5); }
+  .tag.jarvis { color: var(--warn); border-color: rgba(255,194,74,0.5); }
+  .tag.rayban { color: var(--ok); border-color: rgba(57,245,160,0.45); }
+  .ev .x { color: var(--text); opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* chat */
+  .chat { padding: 0; }
+  .chat .ph { padding: 1em 1.2em 0; }
+  .log { flex: 1; overflow-y: auto; padding: 0.6em 1.2em 1em; display: flex; flex-direction: column; gap: 0.9em; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  .msg { max-width: 86%; line-height: 1.5; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 1.05em; animation: rise 0.35s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .msg .who { font-family: var(--display); font-size: 0.72em; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.3em; }
+  .msg .body { padding: 0.75em 1em; border: 1px solid var(--line); background: rgba(6,14,26,0.7); border-radius: 2px; word-wrap: break-word; }
+  .msg.me { align-self: flex-end; text-align: left; }
+  .msg.me .who { text-align: right; color: var(--accent); }
+  .msg.me .body { border-color: rgba(63,214,255,0.35); background: rgba(63,214,255,0.07); }
+  .msg.ai .body { border-left: 2px solid var(--accent-2); }
+  .msg.sys .body { border-style: dashed; color: var(--dim); font-size: 0.9em; }
+  .msg code { font-family: var(--mono); font-size: 0.9em; background: rgba(84,196,255,0.1); padding: 0.05em 0.35em; border-radius: 2px; }
+  .msg ul { margin: 0.3em 0 0.3em 1.2em; }
+  .thinking { display: none; align-items: center; gap: 0.7em; color: var(--dim); padding: 0 1.2em 0.6em; font-size: 0.9em; letter-spacing: 0.1em; }
+  .thinking.on { display: flex; }
+  .thinking i { width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--accent); animation: pulse 1s infinite ease-in-out; }
+  .thinking i:nth-child(2) { animation-delay: 0.15s; } .thinking i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes pulse { 50% { opacity: 0.2; transform: scale(0.6); } }
+  .composer { display: flex; gap: 0.7em; padding: 0.9em 1.2em 1.1em; border-top: 1px solid var(--line); }
+  .composer textarea { flex: 1; resize: none; height: 3.2em; max-height: 9em; background: rgba(3,8,16,0.8); color: var(--text); border: 1px solid var(--line-strong);
+    border-radius: 2px; padding: 0.8em 1em; font: inherit; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 1.05em; outline: none; }
+  .composer textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(63,214,255,0.12); }
+  .composer button { background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: 0 1.4em; font-family: var(--display);
+    letter-spacing: 0.25em; font-size: 0.9em; cursor: pointer; text-transform: uppercase; }
+  .composer button:hover { background: rgba(63,214,255,0.12); }
+  .composer button:disabled { opacity: 0.35; cursor: default; }
+  .empty { margin: auto; text-align: center; color: var(--dim); letter-spacing: 0.08em; line-height: 1.8; }
+  .empty b { display: block; color: var(--text); font-weight: 400; font-size: 1.3em; letter-spacing: 0.25em; margin-bottom: 0.3em; }
+
+  footer { display: flex; justify-content: space-between; color: var(--faint); font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.05em; }
+  footer .tick { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>ATRIO<span>//</span>HUB</h1>
+        <div class="sub" id="host">sistema</div>
+      </div>
+    </div>
+    <div class="clock">
+      <div class="time" id="time">--:--<span class="sec">--</span></div>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="weather" id="weather">
+      <div class="wglyph" id="wglyph">·</div>
+      <div class="wnow"><div class="t" id="wtemp">--<small>°C</small></div><div class="d" id="wdesc">tiempo</div></div>
+      <div class="wdays" id="wdays"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section class="panel">
+        <div class="ph"><h2>Jarvis</h2><span class="meta" id="j-ms">—</span></div>
+        <div class="hero"><span class="dot" id="j-dot"></span><span class="big" id="j-state">Comprobando…</span><span class="small" id="j-model"></span></div>
+        <div class="rows" id="j-rows"></div>
+      </section>
+      <section class="panel grow">
+        <div class="ph"><h2>VisionClaude</h2><span class="meta" id="vc-up">—</span></div>
+        <div class="hero"><span class="dot" id="vc-dot"></span><span class="big" id="vc-state">Comprobando…</span></div>
+        <div class="rows" id="vc-rows"></div>
+      </section>
+    </div>
+
+    <section class="panel chat">
+      <div class="ph"><h2>Claude</h2><span class="meta"><span class="dot" id="chat-dot"></span>&nbsp; <span id="chat-state">conectando</span></span></div>
+      <div class="log" id="log"></div>
+      <div class="thinking" id="thinking"><i></i><i></i><i></i><span>Claude está pensando</span></div>
+      <div class="composer">
+        <textarea id="input" placeholder="Escribe a Claude…  (Enter envía · Shift+Enter nueva línea)" autofocus></textarea>
+        <button id="send">Enviar</button>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="panel">
+        <div class="ph"><h2>Sitios web</h2><span class="meta" id="sites-meta">—</span></div>
+        <div id="sites"></div>
+      </section>
+      <section class="panel">
+        <div class="ph"><h2>Sistema</h2><span class="meta" id="pc-up">—</span></div>
+        <div class="rings" id="rings"></div>
+        <svg class="cpuline" id="cpuline" viewBox="0 0 100 26" preserveAspectRatio="none"></svg>
+      </section>
+      <section class="panel grow">
+        <div class="ph"><h2>Actividad</h2><span class="meta" id="act-meta"></span></div>
+        <div class="feed" id="feed"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>F11 salir de pantalla completa · datos cada 5 s · sitios cada 60 s</span>
+    <span class="tick" id="tick">—</span>
+  </footer>
+</div>
+
+<script>
+const TOKEN = "__VC_TOKEN__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ── clock ───────────────────────────────────────────────────────────────
+function tickClock() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  $("time").innerHTML = `${p(d.getHours())}:${p(d.getMinutes())}<span class="sec">${p(d.getSeconds())}</span>`;
+  $("date").textContent = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+tickClock(); setInterval(tickClock, 1000);
+
+// ── helpers ─────────────────────────────────────────────────────────────
+const ago = ts => {
+  if (!ts) return "nunca";
+  const s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  if (s < 10) return "ahora";
+  if (s < 60) return `hace ${s} s`;
+  if (s < 3600) return `hace ${Math.round(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
+  return `hace ${Math.round(s / 86400)} d`;
+};
+const dur = s => {
+  s = Math.round(s || 0);
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+};
+const gb = b => (b / 1073741824).toFixed(1);
+const row = (k, v, cls = "") => `<div class="row"><span class="dot ${cls}"></span><span class="k">${esc(k)}</span><span class="v ${cls}" title="${esc(v)}">${esc(v)}</span></div>`;
+const cls = ok => ok === true ? "ok" : ok === false ? "bad" : ok === "warn" ? "warn" : "";
+const okWord = s => /^(listo|conectad|activo|vinculad)/i.test(String(s || ""));
+
+const WMO = { 0: ["Despejado", "☀"], 1: ["Casi despejado", "☀"], 2: ["Parcialmente nublado", "⛅"], 3: ["Nublado", "☁"], 45: ["Niebla", "≋"], 48: ["Niebla", "≋"],
+  51: ["Llovizna", "☂"], 53: ["Llovizna", "☂"], 55: ["Llovizna", "☂"], 61: ["Lluvia débil", "☂"], 63: ["Lluvia", "☂"], 65: ["Lluvia fuerte", "☂"],
+  71: ["Nieve", "❄"], 73: ["Nieve", "❄"], 75: ["Nieve", "❄"], 80: ["Chubascos", "☂"], 81: ["Chubascos", "☂"], 82: ["Chubascos", "☂"], 95: ["Tormenta", "ϟ"], 96: ["Tormenta", "ϟ"], 99: ["Tormenta", "ϟ"] };
+const wmo = c => WMO[c] || ["—", "·"];
+
+function ring(label, pct, sub) {
+  const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct || 0));
+  const col = v > 85 ? "var(--bad)" : v > 65 ? "var(--warn)" : "var(--accent)";
+  return `<div class="ring"><svg viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(84,196,255,0.1)" stroke-width="5"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - v / 100)}" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .8s;filter:drop-shadow(0 0 4px ${col})"/>
+    <text x="50" y="52" text-anchor="middle" font-size="19">${Math.round(v)}%</text>
+    <text x="50" y="68" text-anchor="middle" font-size="8.5" style="fill:var(--dim)">${esc(sub)}</text></svg>
+    <div class="lbl">${esc(label)}</div></div>`;
+}
+function spark(vals, w = 100, h = 26, color = "var(--accent)") {
+  if (!vals.length) return "";
+  const max = Math.max(...vals, 1), step = w / Math.max(1, vals.length - 1);
+  const pts = vals.map((v, i) => `${(i * step).toFixed(1)},${(h - 2 - (v / max) * (h - 4)).toFixed(1)}`).join(" ");
+  return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+}
+
+// ── status polling ──────────────────────────────────────────────────────
+const cpuHist = [], siteHist = {};
+let lastSitesAt = 0;
+async function poll() {
+  let s;
+  try {
+    const r = await fetch("/hub/api/status", { cache: "no-store" });
+    s = await r.json();
+  } catch (e) {
+    $("tick").textContent = "sin conexión con el servidor VisionClaude";
+    $("tick").style.color = "var(--bad)";
+    return;
+  }
+  $("tick").style.color = "";
+  $("tick").textContent = "actualizado " + new Date().toLocaleTimeString("es-ES");
+
+  // PC
+  const pc = s.pc;
+  $("host").textContent = `${pc.host} · ${pc.cores} núcleos`;
+  $("pc-up").textContent = "encendido " + dur(pc.uptime);
+  const memPct = 100 * (1 - pc.memFree / pc.memTotal);
+  const diskPct = pc.disk ? 100 * (1 - pc.disk.free / pc.disk.total) : 0;
+  cpuHist.push(pc.cpu); if (cpuHist.length > 60) cpuHist.shift();
+  $("rings").innerHTML = ring("CPU", pc.cpu, `${pc.cores} hilos`) + ring("RAM", memPct, `${gb(pc.memTotal - pc.memFree)}/${gb(pc.memTotal)} GB`)
+    + (pc.disk ? ring("Disco C:", diskPct, `${gb(pc.disk.free)} GB libres`) : "");
+  $("cpuline").innerHTML = spark(cpuHist, 100, 26);
+
+  // JARVIS
+  const j = s.jarvis, jd = j.data || {};
+  $("j-dot").className = "dot " + (j.ok ? "ok" : "bad");
+  $("j-state").textContent = j.ok ? "En línea" : "Desconectado";
+  $("j-ms").textContent = j.ok ? `${j.ms} ms` : "—";
+  $("j-model").textContent = jd.model || "";
+  if (j.ok) {
+    const cal = jd.calendar || {};
+    const tts = jd.tts || {};
+    const ttsPct = tts.limit ? Math.round(100 * tts.used / tts.limit) : 0;
+    $("j-rows").innerHTML =
+      row("Teléfono", jd.phone || "—", cls(okWord(jd.phone))) +
+      row("Calendario", `iCloud ${cal.icloud || "—"} · Google ${cal.google || "—"}`, cls(okWord(cal.icloud) || okWord(cal.google))) +
+      row("WhatsApp", jd.whatsapp || "—", okWord(jd.whatsapp) ? "ok" : "warn") +
+      row("Acceso remoto", jd.remote?.state || "—", cls(okWord(jd.remote?.state))) +
+      row("Recordatorios", String(jd.reminders ?? 0)) +
+      row("Tareas en curso", String(jd.tasks ?? 0), jd.tasks ? "warn" : "") +
+      row("Memorias · notas", `${jd.memories ?? 0} · ${jd.notes ?? 0}`) +
+      `<div class="row"><span class="dot ${tts.exhausted ? "bad" : tts.enabled ? "ok" : ""}"></span><span class="k">Voz (${esc(tts.voice || "—")})</span><span class="v">${ttsPct}%</span></div>
+       <div class="bar"><i style="width:${ttsPct}%"></i></div>`;
+  } else {
+    $("j-rows").innerHTML = row("Servidor", "localhost:3000 no responde", "bad") + row("Arranque", "Iniciar-JARVIS.cmd", "");
+  }
+
+  // VisionClaude
+  const v = s.visionclaude, t = s.tunnel;
+  const glassesRecent = v.lastGlassesFrameAt && Date.now() - v.lastGlassesFrameAt < 10 * 60e3;
+  $("vc-dot").className = "dot " + (v.appClients ? "ok" : "warn");
+  $("vc-state").textContent = v.appClients ? "iPhone conectado" : "Esperando al iPhone";
+  $("vc-up").textContent = "activo " + dur(v.uptime);
+  $("vc-rows").innerHTML =
+    row("Servidor del canal", "en marcha", "ok") +
+    row("App iPhone", v.appClients ? `${v.appClients} conexión${v.appClients > 1 ? "es" : ""}` : "sin conectar", v.appClients ? "ok" : "warn") +
+    row("Gafas Ray-Ban · última foto", ago(v.lastGlassesFrameAt), glassesRecent ? "ok" : "") +
+    row("Último mensaje del iPhone", ago(v.lastAppMessageAt), "") +
+    row("Voz ElevenLabs", v.tts ? "activa" : "sin clave", v.tts ? "ok" : "warn") +
+    row("Túnel " + (t.url || "").replace(/^https?:\/\//, ""), t.ok ? `${t.ms} ms` : (t.error || `error ${t.status}`), cls(t.ok));
+
+  // Sites
+  if (s.sites.length && s.sites[0].checkedAt !== lastSitesAt) {
+    lastSitesAt = s.sites[0].checkedAt;
+    for (const x of s.sites) { (siteHist[x.name] ||= []).push(x.ok ? x.ms : 0); if (siteHist[x.name].length > 30) siteHist[x.name].shift(); }
+  }
+  const up = s.sites.filter(x => x.ok).length;
+  $("sites-meta").textContent = `${up}/${s.sites.length} en línea`;
+  $("sites").innerHTML = s.sites.map(x => {
+    const redirect = x.status >= 300 && x.status < 400;
+    const detail = x.error ? x.error : redirect ? `${x.status} → ${(x.location || "").replace(/^https?:\/\//, "").replace(/\/$/, "")}` : `HTTP ${x.status}`;
+    const state = !x.ok ? "bad" : redirect ? "warn" : "ok";
+    return `<div class="site"><span class="dot ${state}"></span>
+      <span class="n">${esc(x.name)}<small>${esc(detail)}</small></span>
+      <svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none">${spark(siteHist[x.name] || [], 100, 26, x.ok ? "var(--accent)" : "var(--bad)")}</svg>
+      <span class="ms">${x.ok ? x.ms + " ms" : "caído"}</span></div>`;
+  }).join("");
+
+  // Activity
+  const act = v.activity || [];
+  $("act-meta").textContent = act.length ? ago(Date.parse(act[0].ts)) : "";
+  $("feed").innerHTML = act.length ? act.map(a => {
+    const src = String(a.source || "");
+    const tag = src.startsWith("claude") ? "claude" : src === "jarvis" ? "jarvis" : src === "rayban" ? "rayban" : "";
+    const label = { iphone: "iPhone", rayban: "Gafas", hub: "Hub", claude: "Claude", "claude→hub": "Claude", jarvis: "Jarvis" }[src] || src;
+    const tm = new Date(a.ts).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    return `<div class="ev"><span class="t">${tm}</span><span class="tag ${tag}">${esc(label)}</span><span class="x" title="${esc(a.text)}">${esc(a.text)}</span></div>`;
+  }).join("") : `<div class="empty" style="margin:1em 0">Sin actividad todavía</div>`;
+
+  // Weather
+  const w = s.weather;
+  if (w && w.current) {
+    const [desc, glyph] = wmo(w.current.weather_code);
+    $("wglyph").textContent = w.current.is_day === 0 && w.current.weather_code <= 1 ? "☾" : glyph;
+    $("wtemp").innerHTML = `${Math.round(w.current.temperature_2m)}<small>°C</small>`;
+    $("wdesc").textContent = `${w.name} · ${desc} · ${Math.round(w.current.wind_speed_10m)} km/h`;
+    const d = w.daily;
+    $("wdays").innerHTML = d.time.slice(1, 4).map((day, i) => {
+      const k = i + 1;
+      const name = new Date(day + "T12:00").toLocaleDateString("es-ES", { weekday: "short" });
+      return `<div class="wday">${esc(name)}<b>${wmo(d.weather_code[k])[1]} ${Math.round(d.temperature_2m_max[k])}°</b><span class="r">${Math.round(d.temperature_2m_min[k])}° · ${d.precipitation_probability_max[k] ?? 0}%</span></div>`;
+    }).join("");
+  }
+}
+poll(); setInterval(poll, 5000);
+
+// ── chat with Claude (VisionClaude channel) ─────────────────────────────
+const log = $("log"), input = $("input"), sendBtn = $("send");
+const HIST_KEY = "hub-chat-v1";
+let history = [];
+try { history = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch {}
+let ws, pendingTimer, retry = 0;
+
+function md(text) {
+  const lines = esc(text).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").split("\n");
+  let out = "", inList = false;
+  for (const l of lines) {
+    const m = l.match(/^\s*[-•*]\s+(.*)$/);
+    if (m) { if (!inList) { out += "<ul>"; inList = true; } out += `<li>${m[1]}</li>`; continue; }
+    if (inList) { out += "</ul>"; inList = false; }
+    out += l + "<br>";
+  }
+  if (inList) out += "</ul>";
+  return out.replace(/(<br>)+$/, "");
+}
+function render() {
+  if (!history.length) {
+    log.innerHTML = `<div class="empty"><b>CANAL ABIERTO</b>Escribe abajo para hablar con Claude.<br>Es la misma sesión que responde a tus gafas.</div>`;
+    return;
+  }
+  log.innerHTML = history.map(m => {
+    const who = m.role === "me" ? "Tú" : m.role === "ai" ? "Claude" : "Sistema";
+    const tm = new Date(m.ts).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    return `<div class="msg ${m.role}"><div class="who">${who} · ${tm}</div><div class="body">${md(m.text)}</div></div>`;
+  }).join("");
+  log.scrollTop = log.scrollHeight;
+}
+function add(role, text) {
+  history.push({ role, text, ts: Date.now() });
+  if (history.length > 80) history = history.slice(-80);
+  localStorage.setItem(HIST_KEY, JSON.stringify(history));
+  render();
+}
+function setThinking(on) {
+  $("thinking").classList.toggle("on", on);
+  clearTimeout(pendingTimer);
+  if (on) pendingTimer = setTimeout(() => { setThinking(false); add("sys", "Sin respuesta en 3 minutos. Mira si la ventana de Claude (VisionClaude) está pidiendo un permiso."); }, 180000);
+}
+function setConn(state) {
+  const map = { open: ["ok", "conectado"], connecting: ["warn", "conectando"], closed: ["bad", "desconectado"] };
+  $("chat-dot").className = "dot " + map[state][0];
+  $("chat-state").textContent = map[state][1];
+  sendBtn.disabled = state !== "open";
+}
+function connect() {
+  setConn("connecting");
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws?token=${encodeURIComponent(TOKEN)}&client=hub`);
+  ws.onopen = () => { retry = 0; setConn("open"); };
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.type === "reply") { setThinking(false); add("ai", m.text || ""); }
+    else if (m.type === "thinking") { setThinking(true); }
+  };
+  ws.onclose = () => { setConn("closed"); setTimeout(connect, Math.min(15000, 1000 * 2 ** retry++)); };
+  ws.onerror = () => ws.close();
+}
+function send() {
+  const text = input.value.trim();
+  if (!text || !ws || ws.readyState !== 1) return;
+  ws.send(JSON.stringify({ text, source: "hub" }));
+  add("me", text);
+  input.value = "";
+  setThinking(true);
+}
+sendBtn.onclick = send;
+input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+document.addEventListener("keydown", e => { if (e.key.length === 1 && document.activeElement !== input && !e.ctrlKey && !e.metaKey) input.focus(); });
+render(); connect();
+</script>
+</body>
+</html>

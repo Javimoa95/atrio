@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "YOURTEAMID.com.claudevision.app",
+        "paths": ["/meta/callback", "/meta/callback/*"]
+      }
+    ]
+  }
+}
