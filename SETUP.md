@@ -5,7 +5,7 @@
 
 ## What you need
 - An iPhone with iOS 17 or later (the widgets need iOS 18).
-- A Mac with a recent Xcode (the code is built against the iOS 27 SDK) and a cable.
+- A Mac with the latest Xcode, and a cable.
 - An Apple account. A free one works, but the app then stops opening after 7 days until you install it again.
 - A computer at home for the server, with [Bun](https://bun.sh). So far the server has **only been tested on Windows**.
 
@@ -54,4 +54,4 @@ The phone and the computer must be on the same Wi-Fi. To use it away from home, 
 
 ## Optional
 - **Services:** Stripe (read-only key), mail (app password), banks through Enable Banking, a Jellyfin server for your own films. Add them in the app or the hub.
-- **Glasses:** the Meta Ray-Ban feature needs [Claude Code](https://claude.com/claude-code), your own Meta app ID and client token in `ios/Atrio/Info.plist`, and `claude --dangerously-load-development-channels server:atrio` started in the repo folder.
+- **Glasses:** the Meta Ray-Ban feature needs [Claude Code](https://claude.com/claude-code), your own Meta app ID and client token in `ios/Atrio/Info.plist`, and `claude --dangerously-load-development-channels server:atrio` started in the repo folder. Close the `bun server.ts` window first: Claude Code starts the gateway itself.
