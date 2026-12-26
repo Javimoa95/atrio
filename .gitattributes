@@ -1,0 +1,4 @@
+# keep each script usable wherever it is downloaded
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.vbs text eol=crlf
